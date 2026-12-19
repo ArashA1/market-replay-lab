@@ -1,0 +1,61 @@
+{
+    "as_of": "2026-08-08T08:00:00+00:00",
+    "candidates": [
+        {
+            "abstention_reason": "unresolved_reaction",
+            "action": "WAIT",
+            "candidate_id": "mixed-earnings",
+            "exclusion_reason": "recommendation_abstains",
+            "fixture_name": "mixed-earnings.xml",
+            "included": false,
+            "instrument_id": "instrument-mixed-earnings",
+            "quality_warnings": [
+                "reaction_unresolved"
+            ],
+            "rank": null,
+            "reaction_state": "candidate",
+            "recommendation_id": "shadow-mixed-earnings",
+            "symbol": "EQB"
+        },
+        {
+            "abstention_reason": "other",
+            "action": "NO_TRADE",
+            "candidate_id": "negative-earnings",
+            "exclusion_reason": "recommendation_abstains",
+            "fixture_name": "negative-earnings.xml",
+            "included": false,
+            "instrument_id": "instrument-negative-earnings",
+            "quality_warnings": [
+                "reaction_invalidated"
+            ],
+            "rank": null,
+            "reaction_state": "invalidated",
+            "recommendation_id": "shadow-negative-earnings",
+            "symbol": "EQG"
+        },
+        {
+            "abstention_reason": null,
+            "action": "LONG",
+            "candidate_id": "positive-earnings",
+            "exclusion_reason": null,
+            "fixture_name": "positive-earnings.xml",
+            "included": true,
+            "instrument_id": "instrument-positive-earnings",
+            "quality_warnings": [],
+            "rank": 1,
+            "reaction_state": "confirmed",
+            "recommendation_id": "shadow-positive-earnings",
+            "symbol": "EQA"
+        }
+    ],
+    "fixture_directory": "tests/fixtures/milestone5",
+    "journal_entry_count": 3,
+    "journals_path": "demo/journal.jsonl",
+    "ranking_policy_id": "m5-synthetic-shadow-ranking",
+    "ranking_policy_version": "ranking-v1",
+    "recommendation_count": 3,
+    "recommendations_path": "demo/recommendations.jsonl",
+    "requirement_id": "REQ-SHADOW-001",
+    "surface": "local-controlled-data-shadow",
+    "trading_enabled": false
+}

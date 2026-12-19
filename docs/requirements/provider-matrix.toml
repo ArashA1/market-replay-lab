@@ -1,0 +1,183 @@
+schema_version = 1
+purpose = "Documentation-level candidate evaluation only; not provider adoption or entitlement verification."
+
+[[providers]]
+provider_id = "factset"
+provider_type = "market-data provider"
+cost_model = "Commercial terms; not verified in this offline implementation."
+latency_evidence = "Unknown; no provider contact or testing occurred."
+coverage = "Candidate US equities/ETF coverage; verify before use."
+historical_depth = "Unknown."
+point_in_time_behavior = "Unknown; require documented revision availability before use."
+corporate_actions = "Unknown."
+symbol_history = "Unknown."
+licensing = "Redistribution and project-use terms unverified."
+redistribution = "Unknown; no data may be committed on this basis."
+reliability = "Not evaluated."
+credentials_entitlements = "Likely entitlement-gated; do not request or use credentials."
+fallbacks = ["locally evidenced redistributable static sample", "other evaluated candidate"]
+official_evidence = ["https://www.factset.com/market-data"]
+verification_date = "2026-08-06"
+unknowns = ["All commercial, technical, and legal terms require direct official verification."]
+evaluation_decision = "deferred"
+documentation_evaluation = false
+
+[[providers]]
+provider_id = "fmp"
+provider_type = "market-data provider"
+cost_model = "Official pricing documentation has public plan, coverage, and historical-depth indications; no plan is adopted or evaluated for this project."
+latency_evidence = "Unknown; no provider contact or testing occurred."
+coverage = "Official pricing documentation has coverage indications; exact instrument, venue, and project coverage remain unverified."
+historical_depth = "Official stable reference documents historical daily and other intervals with full OHLCV and volume; official pricing documentation has depth indications, while exact project-required depth remains unverified."
+unadjusted_price_behavior = "Official non-split-adjusted EOD documentation describes unadjusted historical OHLCV and volume; adjustment semantics beyond that documentation remain unverified."
+point_in_time_behavior = "Unknown; revisions and availability must be evidenced."
+corporate_actions = "Official documentation describes separate historical dividend and company split endpoints; completeness, timing, and point-in-time behavior remain unverified."
+symbol_history = "Unknown; effective-dated symbol changes and delisting behavior require separate evidence."
+licensing = "Official pricing documentation says displaying or redistributing FMP data requires a specific Data Display and Licensing Agreement; exact project-use terms remain unverified."
+redistribution = "Not authorized. The cited pricing documentation requires a specific agreement for display or redistribution; no data may be committed absent explicit project-use permission."
+reliability = "Not evaluated."
+credentials_entitlements = "Official quickstart documentation says requests require an API key. No credential, entitlement, connection, or account is authorized."
+fallbacks = ["locally evidenced redistributable static sample", "other evaluated candidate"]
+official_evidence = [
+  "https://site.financialmodelingprep.com/developer/docs/quickstart",
+  "https://site.financialmodelingprep.com/developer/docs/stable",
+  "https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-non-split-adjusted",
+  "https://site.financialmodelingprep.com/developer/docs/stable/splits-company",
+  "https://site.financialmodelingprep.com/developer/docs/historical-stock-dividends-api/",
+  "https://site.financialmodelingprep.com/pricing-plans",
+]
+verification_date = "2026-08-06"
+unknowns = [
+  "Point-in-time revision and availability behavior remain unverified.",
+  "Effective-dated symbol history and delisting behavior remain unverified.",
+  "Quality, reliability, and fill semantics remain unverified.",
+  "Exact licensing, project-use permission, and entitlement terms remain unverified.",
+]
+evaluation_decision = "deferred; documentation review authorizes no adoption, data acquisition, credentials, connection, paid plan, or redistribution rights"
+documentation_evaluation = true
+
+[[providers]]
+provider_id = "massive"
+provider_type = "market-data provider"
+cost_model = "User-selected Massive Stocks Basic $0 for this private evaluation; no purchase or upgrade is authorized and current public pricing was not independently verified here."
+latency_evidence = "On 2026-08-20 the repository probe made four globally paced HTTPS attempts over 38 seconds and received no HTTP status or response bytes. A later user-run macOS Terminal smoke request authenticated with HTTP 200 and returned 500 bytes. Neither result is provider-latency evidence."
+coverage = "Unverified. The probe stopped before receiving grouped-daily, reference, minute, action, event, or calendar-compatible provider evidence."
+historical_depth = "Unverified; the required 500 completed-session horizon was derived locally but no provider bytes were received."
+point_in_time_behavior = "Unverified; no dated membership or revision evidence crossed the provider boundary."
+corporate_actions = "Unverified; split and dividend probes were not reached."
+symbol_history = "Unverified; inactive/delisted identity and ticker-event probes were not reached."
+licensing = "The user attests personal, educational, non-professional, non-commercial private/local research. Official project-use and redistribution terms remain unverified; no provider data may be committed or redistributed."
+redistribution = "Not authorized. Provider data and results must remain private/local outside Git."
+reliability = "Not evaluated; a later authenticated HTTP 200/500-byte smoke proved only the account/key/host path and did not run the semantic probe."
+credentials_entitlements = "A pre-existing MASSIVE_API_KEY was authorized only for Bearer-header REST GETs and was never printed, logged, persisted, hashed, or placed in a URL/command/error. A user-run HTTP 200 smoke established authentication only, not entitlement breadth or required coverage."
+fallbacks = ["locally evidenced redistributable static sample", "other evaluated candidate"]
+official_evidence = ["https://massive.com/docs"]
+verification_date = "2026-08-20"
+unknowns = ["The exact credential-bearing HTTPS failure category from the historical repository run is unavailable.", "Provider entitlement breadth, historical depth, XNYS point-in-time membership, inactive/delisted identity, unadjusted minutes, actions, ticker events, pagination, calendar compatibility, reliability, and official licensing terms remain unverified.", "No evidence establishes that a paid tier is needed or would change semantic-probe results."]
+evaluation_decision = "active evaluation blocked at the mandatory availability probe; do not acquire in bulk, upgrade, or claim production usability"
+documentation_evaluation = false
+
+[[providers]]
+provider_id = "benzinga"
+provider_type = "market-data provider"
+cost_model = "Unknown; no plan or pricing claim is retained."
+latency_evidence = "Unknown; no provider contact or testing occurred."
+coverage = "Candidate coverage only; verify before use."
+historical_depth = "Unknown."
+point_in_time_behavior = "Unknown; revisions and availability must be evidenced."
+corporate_actions = "Unknown."
+symbol_history = "Unknown."
+licensing = "Redistribution and project-use terms unverified."
+redistribution = "Unknown; no data may be committed on this basis."
+reliability = "Not evaluated."
+credentials_entitlements = "Unknown; no credentials may be requested or used."
+fallbacks = ["locally evidenced redistributable static sample", "other evaluated candidate"]
+official_evidence = ["https://www.benzinga.com/apis/"]
+verification_date = "2026-08-06"
+unknowns = ["Official terms, entitlement, coverage, timing, and redistribution remain unverified offline."]
+evaluation_decision = "deferred"
+documentation_evaluation = false
+
+[[providers]]
+provider_id = "alpaca"
+provider_type = "market-data provider"
+cost_model = "Unknown; no plan or pricing claim is retained."
+latency_evidence = "Unknown; no provider contact or testing occurred."
+coverage = "Candidate coverage only; verify before use."
+historical_depth = "Unknown."
+point_in_time_behavior = "Unknown; revisions and availability must be evidenced."
+corporate_actions = "Unknown."
+symbol_history = "Unknown."
+licensing = "Redistribution and project-use terms unverified."
+redistribution = "Unknown; no data may be committed on this basis."
+reliability = "Not evaluated."
+credentials_entitlements = "Unknown; no credentials may be requested or used."
+fallbacks = ["locally evidenced redistributable static sample", "other evaluated candidate"]
+official_evidence = ["https://docs.alpaca.markets/docs/market-data"]
+verification_date = "2026-08-06"
+unknowns = ["Official terms, entitlement, coverage, timing, and redistribution remain unverified offline."]
+evaluation_decision = "deferred"
+documentation_evaluation = false
+
+[[providers]]
+provider_id = "brokerage-feeds"
+provider_type = "brokerage-associated market-data feed"
+cost_model = "Unknown; do not infer market-data rights from a brokerage relationship."
+latency_evidence = "Unknown; no broker connection or testing occurred."
+coverage = "Unknown."
+historical_depth = "Unknown."
+point_in_time_behavior = "Unknown; revisions and availability must be evidenced."
+corporate_actions = "Unknown."
+symbol_history = "Unknown."
+licensing = "Redistribution and project-use terms unverified."
+redistribution = "Unknown; broker data must not be committed absent explicit permission."
+reliability = "Not evaluated."
+credentials_entitlements = "Credentials are prohibited in Milestone 3."
+fallbacks = ["locally evidenced redistributable static sample", "other evaluated candidate"]
+official_evidence = ["No single official source: future broker-specific evidence is required."]
+verification_date = "2026-08-06"
+unknowns = ["Broker, account, entitlement, legal, and technical facts are all unresolved."]
+evaluation_decision = "deferred"
+documentation_evaluation = false
+
+[[providers]]
+provider_id = "openbb"
+provider_type = "interface, not canonical market-data provider"
+cost_model = "Open-source interface may expose separately entitled sources; verify per source."
+latency_evidence = "No latency claim; no adapter, provider call, or benchmark was run."
+coverage = "Interface coverage depends on separately evaluated underlying providers."
+historical_depth = "Interface does not establish canonical historical depth."
+point_in_time_behavior = "Interface does not establish revision availability or point-in-time correctness."
+corporate_actions = "Underlying provider-specific; not canonical."
+symbol_history = "Underlying provider-specific; not canonical."
+licensing = "Underlying data rights and interface terms remain separate and must be verified."
+redistribution = "Unknown; OpenBB interface presence grants no redistribution right."
+reliability = "No reliability claim or live evaluation."
+credentials_entitlements = "Underlying providers may require credentials; none are authorized."
+fallbacks = ["locally evidenced redistributable static sample", "direct evaluated provider adapter"]
+official_evidence = ["https://docs.openbb.co/"]
+verification_date = "2026-08-06"
+unknowns = ["The official documentation reference is retained for future review; no network verification, installation, or entitlement check occurred in this implementation."]
+evaluation_decision = "deferred; interface remains replaceable and non-canonical"
+documentation_evaluation = false
+
+[[providers]]
+provider_id = "future-vendors"
+provider_type = "placeholder for future evaluated vendors"
+cost_model = "Unknown until a named candidate has a preregistered comparison."
+latency_evidence = "Unknown."
+coverage = "Unknown."
+historical_depth = "Unknown."
+point_in_time_behavior = "Unknown."
+corporate_actions = "Unknown."
+symbol_history = "Unknown."
+licensing = "Unknown; explicit project-use and redistribution permission required."
+redistribution = "Unknown; default is no committed source data."
+reliability = "Unknown."
+credentials_entitlements = "No credentials are authorized by this placeholder."
+fallbacks = ["locally evidenced redistributable static sample"]
+official_evidence = ["Future candidate must add its official documentation before evaluation."]
+verification_date = "2026-08-06"
+unknowns = ["No specific vendor is selected or evaluated."]
+evaluation_decision = "deferred"
+documentation_evaluation = false

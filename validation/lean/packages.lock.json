@@ -1,0 +1,781 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "QuantConnect.Lean": {
+        "type": "Direct",
+        "requested": "[2.5.17924, 2.5.17924]",
+        "resolved": "2.5.17924",
+        "contentHash": "FiS+rqFEyF27A3QSCc3AJJo/MZHyxz8foHXzD3cMrdv8Liy1fiTENBK0Za2JRNGRFXcm35mvoenkwP9T8Vfwnw==",
+        "dependencies": {
+          "DynamicInterop": "0.9.1",
+          "QuantConnect.Algorithm": "2.5.17924",
+          "QuantConnect.Algorithm.CSharp": "2.5.17924",
+          "QuantConnect.AlgorithmFactory": "2.5.17924",
+          "QuantConnect.Api": "2.5.17924",
+          "QuantConnect.Brokerages": "2.5.17924",
+          "QuantConnect.Common": "2.5.17924",
+          "QuantConnect.Compression": "2.5.17924",
+          "QuantConnect.Configuration": "2.5.17924",
+          "QuantConnect.DownloaderDataProvider.Launcher": "2.5.17924",
+          "QuantConnect.Indicators": "2.5.17924",
+          "QuantConnect.Lean.Engine": "2.5.17924",
+          "QuantConnect.Logging": "2.5.17924",
+          "QuantConnect.Messaging": "2.5.17924",
+          "QuantConnect.Optimizer.Launcher": "2.5.17924",
+          "QuantConnect.Queues": "2.5.17924",
+          "QuantConnect.Research": "2.5.17924",
+          "QuantConnect.ToolBox": "2.5.17924"
+        }
+      },
+      "QuantConnect.pythonnet": {
+        "type": "Direct",
+        "requested": "[2.0.64, 2.0.64]",
+        "resolved": "2.0.64",
+        "contentHash": "DCJY82W7KJ6CjMKtK2n8xvQz0NcVDF/sg7USCqlEBBdGvxU5lXBmZBcvlVcQzI/f/TLAJ5Jkw1dmnXpxKEq7ow==",
+        "dependencies": {
+          "fasterflect": "3.0.0"
+        }
+      },
+      "System.Drawing.Common": {
+        "type": "Direct",
+        "requested": "[4.7.2, 4.7.2]",
+        "resolved": "4.7.2",
+        "contentHash": "I2y4KBK3VCvU/WqE2xv7NjQ67maXHttkFSHYKgU2evrG9Yqh0oFjfORXt5hZTk+BVjdyFo2h0/YQZsca33BGmg==",
+        "dependencies": {
+          "Microsoft.NETCore.Platforms": "3.1.4",
+          "Microsoft.Win32.SystemEvents": "4.7.0"
+        }
+      },
+      "System.Net.Http.WinHttpHandler": {
+        "type": "Direct",
+        "requested": "[4.5.4, 4.5.4]",
+        "resolved": "4.5.4",
+        "contentHash": "ugUKd9n5hb6MDmzhW8At0TTilHYsfYP0aLDv+mKAkbWtrivRj3X5KjkkDa+QO9gTOoNhdTEsZdycofPUNgVyKw=="
+      },
+      "System.Security.Cryptography.Pkcs": {
+        "type": "Direct",
+        "requested": "[10.0.13, 10.0.13]",
+        "resolved": "10.0.13",
+        "contentHash": "a+EovgC1fBnwdlQ6cn3j4JFBfKqiFaFvoAhjisOoSvazLAcIznaBzPQP0oYnvccmeXfqUH1KebVZOxSeH6rMaw=="
+      },
+      "System.ServiceModel.Primitives": {
+        "type": "Direct",
+        "requested": "[4.10.3, 4.10.3]",
+        "resolved": "4.10.3",
+        "contentHash": "aNcdry95wIP1J+/HcLQM/f/AA73LnBQDNc2uCoZ+c1//KpVRp8nMZv5ApMwK+eDNVdCK8G0NLInF+xG3mfQL+g==",
+        "dependencies": {
+          "System.Private.ServiceModel": "4.10.3"
+        }
+      },
+      "Accord": {
+        "type": "Transitive",
+        "resolved": "3.6.0",
+        "contentHash": "xJyL8zhWcfb7eYp4EiXamEkUo3dAvAriOQTWTgulP31wH7BCZqp/rI62+mPn29xcCH8a0iCKRxjEh6p0NsIG1w=="
+      },
+      "Accord.Fuzzy": {
+        "type": "Transitive",
+        "resolved": "3.6.0",
+        "contentHash": "jQGcuUBReN7odJA4OTixVyVJujNW4w7VUZbEqWb9KZ7mYDJDdZUoE+FS1Kx89pIboFQQK7WFxGWSrKwE96g3vw==",
+        "dependencies": {
+          "Accord": "3.6.0",
+          "Accord.Math": "3.6.0",
+          "Accord.Statistics": "3.6.0"
+        }
+      },
+      "Accord.MachineLearning": {
+        "type": "Transitive",
+        "resolved": "3.6.0",
+        "contentHash": "R9iqbkXy4vqXgbJtHV2eW79i7pi8HjZVyG+0WEbbHvNft/rkExN7/o6I53w0GlKQEUPVu12Gr1e6XLBEqw7rLw==",
+        "dependencies": {
+          "Accord": "3.6.0",
+          "Accord.Math": "3.6.0",
+          "Accord.Statistics": "3.6.0"
+        }
+      },
+      "Accord.Math": {
+        "type": "Transitive",
+        "resolved": "3.6.0",
+        "contentHash": "mGhAp+ItUEFI/HUb8krKEwo2tB4SpVpTvZI5U9X+a5WKm8OSSW4Ern1fGq1jm6PXFbhFfhvLWC1WANc3fjrg0Q==",
+        "dependencies": {
+          "Accord": "3.6.0"
+        }
+      },
+      "Accord.Statistics": {
+        "type": "Transitive",
+        "resolved": "3.6.0",
+        "contentHash": "x5ZlX4bkC+OBPGG1cWt7lAWh5YeNadJ3vkfEgNv39EptsBr9Jj3ddRbfSce3oO5vQ6Q2RrtQyekNAL5d7pOkzA==",
+        "dependencies": {
+          "Accord": "3.6.0",
+          "Accord.Math": "3.6.0"
+        }
+      },
+      "AsyncIO": {
+        "type": "Transitive",
+        "resolved": "0.1.69",
+        "contentHash": "xyXJLi+wjy6AtIyWXHXJkPS0gItqVT4lg5w++7bA5YEjugYKdrFMGxCo6KUJ1yYwjriLQJ1g35LDljZs3Q90XQ=="
+      },
+      "CloneExtensions": {
+        "type": "Transitive",
+        "resolved": "1.3.0",
+        "contentHash": "4YL85qfQuWplSQCIML3qAYb4dOHtujD2hCP0JVvai+jQGiM4HLZ8qFipoMwNOA8k16lTX/MaRVULb0kKAbfoOA=="
+      },
+      "CsvHelper": {
+        "type": "Transitive",
+        "resolved": "19.0.0",
+        "contentHash": "vUHF8wPOVvdtUQ4sXQI62jEIGcz5p7MG3Qf4Hazg+3EZQFh+UoTASEG0a1tsGmhNsHZ/Y+qRO+SgLMZO8jNcSg=="
+      },
+      "DotNetZip": {
+        "type": "Transitive",
+        "resolved": "1.16.0",
+        "contentHash": "CS9sjjXF23FLIbwlLT5k/jXBYxVnLMn01lyAvN/hxFM+UDvSicjTPB9ZMA+Wp/QlvBPbD2pzkAXUp1O50gP/Lw==",
+        "dependencies": {
+          "System.Security.Permissions": "4.7.0"
+        }
+      },
+      "DynamicInterop": {
+        "type": "Transitive",
+        "resolved": "0.9.1",
+        "contentHash": "n21+Hd+tceX8lgaOosPV+Pne+YqnZUd5RLW3OhnsVxWRzYXiAIAKmKweHIePYeY+fmcn3N5tjkJyQUccFuL3bg=="
+      },
+      "DynamicObj": {
+        "type": "Transitive",
+        "resolved": "2.0.0",
+        "contentHash": "26GDec7PIgj/vyRGk+Ijogk2PU24ltqy9s2fQudJtXik0nLU56Ydq/XXNYWMRBxn9HtFiSFigOMQ3yZ2HavnVA==",
+        "dependencies": {
+          "FSharp.Core": "6.0.2",
+          "Newtonsoft.Json": "13.0.1"
+        }
+      },
+      "fasterflect": {
+        "type": "Transitive",
+        "resolved": "3.0.0",
+        "contentHash": "nXucxx84mYH+fS9U92a4Ak/MfWP0H204c8D2I64zsOQynnihhavO6HOCUcpp8HfKZMn3aNn01iv1bINnxH7Kow=="
+      },
+      "FSharp.Core": {
+        "type": "Transitive",
+        "resolved": "8.0.400",
+        "contentHash": "kHMdDDmlZl98tujgHCmL8/HNH9VKbxsRMC9s7wbwr4noR40SSa5D4d00yF8cMK52s8jabVuiLLcrUw9r+PkKDQ=="
+      },
+      "Giraffe.ViewEngine.StrongName": {
+        "type": "Transitive",
+        "resolved": "2.0.0-alpha1",
+        "contentHash": "jGmYvcCyMTSF8DBdK7KGfkFILyaGAn1QAONpRPSNCXSVhp3RMRCvqsIQakvxfo6lPQFaP+AsvBtkJ1PSqdptKA==",
+        "dependencies": {
+          "FSharp.Core": "6.0.7"
+        }
+      },
+      "Humanizer.Core": {
+        "type": "Transitive",
+        "resolved": "2.14.1",
+        "contentHash": "lQKvtaTDOXnoVJ20ibTuSIOf2i0uO0MPbDhd1jm238I+U/2ZnRENj0cktKZhtchBMtCUSRQ5v4xBCUbKNmyVMw=="
+      },
+      "MathNet.Numerics": {
+        "type": "Transitive",
+        "resolved": "5.0.0",
+        "contentHash": "pg1W2VwaEQMAiTpGK840hZgzavnqjlCMTVSbtVCXVyT+7AX4mc1o89SPv4TBlAjhgCOo9c1Y+jZ5m3ti2YgGgA=="
+      },
+      "McMaster.Extensions.CommandLineUtils": {
+        "type": "Transitive",
+        "resolved": "2.6.0",
+        "contentHash": "paiRzqvqdSFdcWVTXn6SzphajrpjFM5ERiGlgccL5J2lgHbty068D63Maqmj0VTG0G9ciP2m/NSIgGnNv8WOLw==",
+        "dependencies": {
+          "System.ComponentModel.Annotations": "4.7.0"
+        }
+      },
+      "Microsoft.AspNetCore.Html.Abstractions": {
+        "type": "Transitive",
+        "resolved": "2.2.0",
+        "contentHash": "Y4rs5aMEXY8G7wJo5S3EEt6ltqyOTr/qOeZzfn+hw/fuQj5GppGckMY5psGLETo1U9hcT5MmAhaT5xtusM1b5g=="
+      },
+      "Microsoft.Bcl.AsyncInterfaces": {
+        "type": "Transitive",
+        "resolved": "8.0.0",
+        "contentHash": "3WA9q9yVqJp222P3x1wYIGDAkpjAku0TMUaaQV22g6L67AI0LdOIrVS7Ht2vJfLHGSPVuqN94vIr15qn+HEkHw=="
+      },
+      "Microsoft.Bcl.HashCode": {
+        "type": "Transitive",
+        "resolved": "1.1.1",
+        "contentHash": "MalY0Y/uM/LjXtHfX/26l2VtN4LDNZ2OE3aumNOHDLsT4fNYy2hiHXI4CXCqKpNUNm7iJ2brrc4J89UdaL56FA=="
+      },
+      "Microsoft.CodeAnalysis": {
+        "type": "Transitive",
+        "resolved": "4.8.0",
+        "contentHash": "g5eTgZVyBr4k1zxvJeVrJ1nDvBHrDt7XX2Uo7UWRoF9GdzOv9od4WtOeL1/e86ifgwX/H7H1Vs5u2OCdv0HYpQ==",
+        "dependencies": {
+          "Microsoft.CodeAnalysis.CSharp.Workspaces": "[4.8.0]",
+          "Microsoft.CodeAnalysis.VisualBasic.Workspaces": "[4.8.0]"
+        }
+      },
+      "Microsoft.CodeAnalysis.Analyzers": {
+        "type": "Transitive",
+        "resolved": "3.3.4",
+        "contentHash": "AxkxcPR+rheX0SmvpLVIGLhOUXAKG56a64kV9VQZ4y9gR9ZmPXnqZvHJnmwLSwzrEP6junUF11vuc+aqo5r68g=="
+      },
+      "Microsoft.CodeAnalysis.Common": {
+        "type": "Transitive",
+        "resolved": "4.8.0",
+        "contentHash": "/jR+e/9aT+BApoQJABlVCKnnggGQbvGh7BKq2/wI1LamxC+LbzhcLj4Vj7gXCofl1n4E521YfF9w0WcASGg/KA==",
+        "dependencies": {
+          "Microsoft.CodeAnalysis.Analyzers": "3.3.4"
+        }
+      },
+      "Microsoft.CodeAnalysis.CSharp": {
+        "type": "Transitive",
+        "resolved": "4.8.0",
+        "contentHash": "+3+qfdb/aaGD8PZRCrsdobbzGs1m9u119SkkJt8e/mk3xLJz/udLtS2T6nY27OTXxBBw10HzAbC8Z9w08VyP/g==",
+        "dependencies": {
+          "Microsoft.CodeAnalysis.Common": "[4.8.0]"
+        }
+      },
+      "Microsoft.CodeAnalysis.CSharp.Workspaces": {
+        "type": "Transitive",
+        "resolved": "4.8.0",
+        "contentHash": "3amm4tq4Lo8/BGvg9p3BJh3S9nKq2wqCXfS7138i69TUpo/bD+XvD0hNurpEBtcNZhi1FyutiomKJqVF39ugYA==",
+        "dependencies": {
+          "Humanizer.Core": "2.14.1",
+          "Microsoft.CodeAnalysis.CSharp": "[4.8.0]",
+          "Microsoft.CodeAnalysis.Common": "[4.8.0]",
+          "Microsoft.CodeAnalysis.Workspaces.Common": "[4.8.0]"
+        }
+      },
+      "Microsoft.CodeAnalysis.VisualBasic": {
+        "type": "Transitive",
+        "resolved": "4.8.0",
+        "contentHash": "kfHPh/etcWypMDYfHxgfitgJMhi986OFCICb76RPcA1Toordf6bBYEJytWr2L5CNdkXFWuw5qTkrlsktBav4VA==",
+        "dependencies": {
+          "Microsoft.CodeAnalysis.Common": "[4.8.0]"
+        }
+      },
+      "Microsoft.CodeAnalysis.VisualBasic.Workspaces": {
+        "type": "Transitive",
+        "resolved": "4.8.0",
+        "contentHash": "4fNpQX8LRV0ZCfB6+rr9s61zdhNpN6Bgow/kmvsO2Gm5KtzbOUPijbUZex26wJwRHyW+ZYoatTRd449A7+D3Wg==",
+        "dependencies": {
+          "Microsoft.CodeAnalysis.Common": "[4.8.0]",
+          "Microsoft.CodeAnalysis.VisualBasic": "[4.8.0]",
+          "Microsoft.CodeAnalysis.Workspaces.Common": "[4.8.0]"
+        }
+      },
+      "Microsoft.CodeAnalysis.Workspaces.Common": {
+        "type": "Transitive",
+        "resolved": "4.8.0",
+        "contentHash": "LXyV+MJKsKRu3FGJA3OmSk40OUIa/dQCFLOnm5X8MNcujx7hzGu8o+zjXlb/cy5xUdZK2UKYb9YaQ2E8m9QehQ==",
+        "dependencies": {
+          "Humanizer.Core": "2.14.1",
+          "Microsoft.Bcl.AsyncInterfaces": "7.0.0",
+          "Microsoft.CodeAnalysis.Common": "[4.8.0]",
+          "System.Composition": "7.0.0"
+        }
+      },
+      "Microsoft.DotNet.Interactive": {
+        "type": "Transitive",
+        "resolved": "1.0.0-beta.24229.4",
+        "contentHash": "y0OrHu7CZpH4KMqHO66NHklLN814s2D0jhW+ND2Lm+Guqe/vxXlth9dCZOrufYWcL85LXruijW81tlSmulpLYg==",
+        "dependencies": {
+          "Microsoft.CodeAnalysis": "4.8.0",
+          "Microsoft.DotNet.Interactive.Documents": "[1.0.0-beta.24229.4]",
+          "Microsoft.DotNet.Interactive.Formatting": "[1.0.0-beta.24229.4]",
+          "System.CommandLine": "2.0.0-beta4.22272.1",
+          "System.CommandLine.NamingConventionBinder": "2.0.0-beta4.22272.1",
+          "System.Reactive": "6.0.0"
+        }
+      },
+      "Microsoft.DotNet.Interactive.Documents": {
+        "type": "Transitive",
+        "resolved": "1.0.0-beta.24229.4",
+        "contentHash": "nA4hvUd6TZ4WZTMqivJcewDcoI3aVL/tI0MSV0GXSnfLEqjarRFqZcy5ikiequlHi7ztuQI7IMAgR1SUru0RSw==",
+        "dependencies": {
+          "Microsoft.Bcl.AsyncInterfaces": "8.0.0",
+          "Microsoft.Bcl.HashCode": "1.1.1",
+          "System.CommandLine": "2.0.0-beta4.22272.1"
+        }
+      },
+      "Microsoft.DotNet.Interactive.Formatting": {
+        "type": "Transitive",
+        "resolved": "1.0.0-beta.24229.4",
+        "contentHash": "j/bsDDHX9Pfn9vP7fpbwP93WgA4JFdFqMWUGVtr4u0AarDMRAWtsG+BpQZPb1Vpoj86bkrX/eBAEc7EE9cYPsg==",
+        "dependencies": {
+          "Microsoft.AspNetCore.Html.Abstractions": "2.2.0",
+          "Microsoft.Bcl.AsyncInterfaces": "8.0.0"
+        }
+      },
+      "Microsoft.Extensions.ObjectPool": {
+        "type": "Transitive",
+        "resolved": "5.0.10",
+        "contentHash": "pp9tbGqIhdEXL6Q1yJl+zevAJSq4BsxqhS1GXzBvEsEz9DDNu9GLNzgUy2xyFc4YjB4m4Ff2YEWTnvQvVYdkvQ=="
+      },
+      "Microsoft.IO.RecyclableMemoryStream": {
+        "type": "Transitive",
+        "resolved": "3.0.1",
+        "contentHash": "s/s20YTVY9r9TPfTrN5g8zPF1YhwxyqO6PxUkrYTGI2B+OGPe9AdajWZrLhFqXIvqIW23fnUE4+ztrUWNU1+9g=="
+      },
+      "Microsoft.NETCore.Platforms": {
+        "type": "Transitive",
+        "resolved": "3.1.4",
+        "contentHash": "9/y05/CuxE+j184Nr4KihhB9KcUkvGojmD4JV4Vt/mHhVZR+eOCD5WCM+CXye9K0OFMsaPXbN+IcaIpjgBGZmg=="
+      },
+      "Microsoft.Win32.SystemEvents": {
+        "type": "Transitive",
+        "resolved": "4.7.0",
+        "contentHash": "mtVirZr++rq+XCDITMUdnETD59XoeMxSpLRIII7JRI6Yj0LEDiO1pPn0ktlnIj12Ix8bfvQqQDMMIF9wC98oCA==",
+        "dependencies": {
+          "Microsoft.NETCore.Platforms": "3.1.0"
+        }
+      },
+      "NaCl.Net": {
+        "type": "Transitive",
+        "resolved": "0.1.13",
+        "contentHash": "AVg1455RQnyTy6tiessudruZHvbl70QWRPyx3og2I1Fei17LDNc7Z3DRgqN2+PsySBui/1EDP4A7adhQXydi6g=="
+      },
+      "NetMQ": {
+        "type": "Transitive",
+        "resolved": "4.0.1.6",
+        "contentHash": "nlOXZu8IE46U2LdYyS24N23dLLOP66nnueaOHfklpsnium2g/fX0v8uQZsRsY4GG8cuTh0Q6TcHx4/Cq0wN6zg==",
+        "dependencies": {
+          "AsyncIO": "0.1.69",
+          "NaCl.Net": "0.1.13",
+          "System.ServiceModel.Primitives": "4.4.0"
+        }
+      },
+      "Newtonsoft.Json": {
+        "type": "Transitive",
+        "resolved": "13.0.2",
+        "contentHash": "R2pZ3B0UjeyHShm9vG+Tu0EBb2lC8b0dFzV9gVn50ofHXh9Smjk6kTn7A/FdAsC8B5cKib1OnGYOXxRBz5XQDg=="
+      },
+      "NodaTime": {
+        "type": "Transitive",
+        "resolved": "3.0.5",
+        "contentHash": "ctgx76GTZ3hcE0lV/XepXskkZ2m3F/XSftwb/a3vK+vSorbT3QhGgWp/ZNb13oyKQhBdFIPiISilvx49LQggtw=="
+      },
+      "Plotly.NET": {
+        "type": "Transitive",
+        "resolved": "5.1.0",
+        "contentHash": "8Ase+25k4jdSe30tIkgckc7q0FGZRZMugxdex8Zwait0iVkB/bE8T8TYdO44KFbRvFzQJ4yS1LRQ7vddI1nbJQ==",
+        "dependencies": {
+          "DynamicObj": "[2.0.0, 3.0.0)",
+          "FSharp.Core": "8.0.400",
+          "Giraffe.ViewEngine.StrongName": "2.0.0-alpha1",
+          "Newtonsoft.Json": "13.0.1"
+        }
+      },
+      "Plotly.NET.CSharp": {
+        "type": "Transitive",
+        "resolved": "0.13.0",
+        "contentHash": "37pUEk86QbQEbdK6sL9V1EBuc1De8IhXs0d/VehX7vfArJvqeiGy5iXZWRhzp1JMOXFZfFJuUt8Hx1HA9JGIKA==",
+        "dependencies": {
+          "Plotly.NET": "[5.0.0, 6.0.0)"
+        }
+      },
+      "Plotly.NET.Interactive": {
+        "type": "Transitive",
+        "resolved": "5.0.0",
+        "contentHash": "+aGmjIypwdX+P/BiqxiLEyLVIQlvlWISWO/ZT4wr0Xyu0Qo2nhKcnlgGkJltJnopj356ZcD3J2NzBXIncv158g==",
+        "dependencies": {
+          "FSharp.Core": "8.0.300",
+          "Microsoft.DotNet.Interactive": "1.0.0-beta.24229.4",
+          "Microsoft.DotNet.Interactive.Formatting": "1.0.0-beta.24229.4",
+          "Plotly.NET": "[5.0.0, 6.0.0)"
+        }
+      },
+      "protobuf-net": {
+        "type": "Transitive",
+        "resolved": "3.1.33",
+        "contentHash": "tv6wc8QvCjGOY/grQ/irxUWqRtHpVzOLY87+jvINxYOD5n0o4TX9RukJ/FRkVyMeQtLLhf/0okQFb4rQgoWt8A==",
+        "dependencies": {
+          "protobuf-net.Core": "3.1.33"
+        }
+      },
+      "protobuf-net.Core": {
+        "type": "Transitive",
+        "resolved": "3.1.33",
+        "contentHash": "uq+KLED4Mwx1BnTE5TTtawQgaCRpajcbRKaYsEbY5biWWK1O5+rCBTd6+9EpK6CYxd2POUHkpwTslPs4SCoHOw=="
+      },
+      "QLNet": {
+        "type": "Transitive",
+        "resolved": "1.13.1",
+        "contentHash": "lJrP6Dmr8bqeiqbIce/4RQPOAePFCPzOt2+Wmrqbu5q1egotXx80Flv9rCsZfb443Fi8znM65Lay/PfvJuDfRw=="
+      },
+      "QuantConnect.Algorithm": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "91hgJsJ4QDtSu3mC4sa9UO3QW7yuGYC/BkqyHbhWN1tqubzWrUfzRWogAkmxeXL0d/N5zxCXOqbhceTv+/D5Nw==",
+        "dependencies": {
+          "MathNet.Numerics": "5.0.0",
+          "Newtonsoft.Json": "13.0.2",
+          "NodaTime": "3.0.5",
+          "QuantConnect.Common": "2.5.17924",
+          "QuantConnect.Configuration": "2.5.17924",
+          "QuantConnect.Indicators": "2.5.17924",
+          "QuantConnect.Logging": "2.5.17924",
+          "QuantConnect.pythonnet": "2.0.64"
+        }
+      },
+      "QuantConnect.Algorithm.CSharp": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "BBlD4Pf8Fy7b7F9LCc4fdCDLyPOj6iiHOSo3ydPLF/GThautzSnKL7JSwXtYOV6mNzB82mBogodnk2GpJ7E+tg==",
+        "dependencies": {
+          "Accord": "3.6.0",
+          "Accord.Fuzzy": "3.6.0",
+          "Accord.MachineLearning": "3.6.0",
+          "Accord.Math": "3.6.0",
+          "Accord.Statistics": "3.6.0",
+          "DynamicInterop": "0.9.1",
+          "MathNet.Numerics": "5.0.0",
+          "Newtonsoft.Json": "13.0.2",
+          "NodaTime": "3.0.5",
+          "QuantConnect.Algorithm": "2.5.17924",
+          "QuantConnect.Algorithm.Framework": "2.5.17924",
+          "QuantConnect.Common": "2.5.17924",
+          "QuantConnect.Indicators": "2.5.17924",
+          "QuantConnect.pythonnet": "2.0.64"
+        }
+      },
+      "QuantConnect.Algorithm.Framework": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "D1rb/69yssuLjffRNGS9sI24Y4D8DPs+4BXQOQtA27DkH0IGmYH2csHHWcrkqrK2ljw0Dz1K5b9kwWqFRBW5uQ==",
+        "dependencies": {
+          "Accord": "3.6.0",
+          "Accord.Math": "3.6.0",
+          "Accord.Statistics": "3.6.0",
+          "MathNet.Numerics": "5.0.0",
+          "NodaTime": "3.0.5",
+          "QuantConnect.Algorithm": "2.5.17924",
+          "QuantConnect.Common": "2.5.17924",
+          "QuantConnect.Indicators": "2.5.17924",
+          "QuantConnect.pythonnet": "2.0.64"
+        }
+      },
+      "QuantConnect.AlgorithmFactory": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "qNI5psbHGZodN/jOT847JxF1YVLEHi1ofBK0rTzl+80ShKd8LEfplw99+C7/vINNttK/YgybO+lw8tUXHBDxcQ==",
+        "dependencies": {
+          "NodaTime": "3.0.5",
+          "QuantConnect.Algorithm": "2.5.17924",
+          "QuantConnect.Common": "2.5.17924",
+          "QuantConnect.Configuration": "2.5.17924",
+          "QuantConnect.Logging": "2.5.17924",
+          "QuantConnect.pythonnet": "2.0.64"
+        }
+      },
+      "QuantConnect.Api": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "qrjxDOkGwHj383o3BWoVIgCfcTBfs2SL0l2tO36OAVU0/Qpi3mruVn4m8PS6EUbODag7Zsgo820wLu/llN8iTA==",
+        "dependencies": {
+          "Newtonsoft.Json": "13.0.2",
+          "NodaTime": "3.0.5",
+          "QuantConnect.Common": "2.5.17924",
+          "QuantConnect.Configuration": "2.5.17924",
+          "QuantConnect.Logging": "2.5.17924",
+          "RestSharp": "106.12.0"
+        }
+      },
+      "QuantConnect.Brokerages": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "rehVva3I/ocKtZo5CxUEoVFHUfhyMVS0GP1X34ToLZGazJ4/IZXhzIfyaxt6m/4rUJ/FTm7yuyQEiOIiYoLRag==",
+        "dependencies": {
+          "CsvHelper": "19.0.0",
+          "Newtonsoft.Json": "13.0.2",
+          "QuantConnect.Api": "2.5.17924",
+          "QuantConnect.Common": "2.5.17924",
+          "QuantConnect.Compression": "2.5.17924",
+          "QuantConnect.Configuration": "2.5.17924",
+          "QuantConnect.Logging": "2.5.17924",
+          "RestSharp": "106.12.0"
+        }
+      },
+      "QuantConnect.Common": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "NuL+OjpV2ip4MqO3QYkMk4IiCLcaWsF8hT01khcL6juDBeEuqtupYyRyJkSwm1xLM3l4uutr+Yi/qH1Y+fI52Q==",
+        "dependencies": {
+          "CloneExtensions": "1.3.0",
+          "MathNet.Numerics": "5.0.0",
+          "Microsoft.IO.RecyclableMemoryStream": "3.0.1",
+          "Newtonsoft.Json": "13.0.2",
+          "NodaTime": "3.0.5",
+          "QLNet": "1.13.1",
+          "QuantConnect.Compression": "2.5.17924",
+          "QuantConnect.Configuration": "2.5.17924",
+          "QuantConnect.Logging": "2.5.17924",
+          "QuantConnect.pythonnet": "2.0.64",
+          "fasterflect": "3.0.0",
+          "protobuf-net": "3.1.33"
+        }
+      },
+      "QuantConnect.Compression": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "zXIUqQiR6qgUcXScQvc2V9BuM9EW69omCNkwd+2+Quv5azGKCEX6AI9UyYzzdOkTJ5i8ylezNr4/jkmtadvCbA==",
+        "dependencies": {
+          "DotNetZip": "1.16.0",
+          "QuantConnect.Logging": "2.5.17924",
+          "SharpZipLib": "1.3.3"
+        }
+      },
+      "QuantConnect.Configuration": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "i90vtJsNtXw/IMxjI3WbASdSDN0jJxCmtXR03sLGOxBmfHq08JaKO4ejgcpMQAwH2x+dwsT5Z0CDsCqEomXqjg==",
+        "dependencies": {
+          "McMaster.Extensions.CommandLineUtils": "2.6.0",
+          "Newtonsoft.Json": "13.0.2",
+          "QuantConnect.Logging": "2.5.17924"
+        }
+      },
+      "QuantConnect.DownloaderDataProvider.Launcher": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "QAb61MCds3066wR28y8KgF7u9z5u+tJYvTWUiieTZ5Du89Vozn43i1y5ogygUPM18Bd4HaqNlVmeczG82LL9Eg==",
+        "dependencies": {
+          "QuantConnect.Common": "2.5.17924",
+          "QuantConnect.Configuration": "2.5.17924",
+          "QuantConnect.Lean.Engine": "2.5.17924",
+          "QuantConnect.Logging": "2.5.17924"
+        }
+      },
+      "QuantConnect.Indicators": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "Tolm/exuvCRaQW91WQKzD3wyqbbWxQDVBbA7rah9PK0HdO3RTTN6NCv5z56tbZqWBDvFRPCh2T8786hnCGBWfg==",
+        "dependencies": {
+          "MathNet.Numerics": "5.0.0",
+          "QuantConnect.Common": "2.5.17924",
+          "QuantConnect.Logging": "2.5.17924",
+          "QuantConnect.pythonnet": "2.0.64"
+        }
+      },
+      "QuantConnect.Lean.Engine": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "enJ7zqTZ6ZkmlpEO4iJ0s0/GUVcT1Ww2kCdMCv7JBgWMS+IGEeIic2DXmj6loZFxrWWuEj1NTpFX+d7ZVI3O6g==",
+        "dependencies": {
+          "MathNet.Numerics": "5.0.0",
+          "Newtonsoft.Json": "13.0.2",
+          "NodaTime": "3.0.5",
+          "QuantConnect.Algorithm": "2.5.17924",
+          "QuantConnect.Algorithm.CSharp": "2.5.17924",
+          "QuantConnect.AlgorithmFactory": "2.5.17924",
+          "QuantConnect.Api": "2.5.17924",
+          "QuantConnect.Brokerages": "2.5.17924",
+          "QuantConnect.Common": "2.5.17924",
+          "QuantConnect.Compression": "2.5.17924",
+          "QuantConnect.Configuration": "2.5.17924",
+          "QuantConnect.Indicators": "2.5.17924",
+          "QuantConnect.Logging": "2.5.17924",
+          "QuantConnect.pythonnet": "2.0.64",
+          "fasterflect": "3.0.0"
+        }
+      },
+      "QuantConnect.Logging": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "NFhqtypPoUGyBY8pSouMZ9RV3cjsQnFs3IG/e5hz6DRUezjpmhNR8A6W+5CTAIHB13BFR44aIhvtDDUKpX4KGQ==",
+        "dependencies": {
+          "System.ComponentModel.Composition": "6.0.0"
+        }
+      },
+      "QuantConnect.Messaging": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "YlSlb5BuyGosjGpwUT5sWY6g1SNWOwkFdeextH0dONWxdB9nIz7naYRJSQ39LHROt1Pu+iV4165nL2qitFiQPQ==",
+        "dependencies": {
+          "NetMQ": "4.0.1.6",
+          "Newtonsoft.Json": "13.0.2",
+          "QuantConnect.Common": "2.5.17924",
+          "QuantConnect.Configuration": "2.5.17924",
+          "QuantConnect.Logging": "2.5.17924"
+        }
+      },
+      "QuantConnect.Optimizer": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "wM0A/Uhz+iy4K9/KTbPeQL71rSSut2S7cXRiXqCXsqSs828/eaIR3s5qM3Ah8kjasN4pZzGPjSvvPWQn9Zm48Q==",
+        "dependencies": {
+          "Newtonsoft.Json": "13.0.2",
+          "QuantConnect.Common": "2.5.17924",
+          "QuantConnect.Configuration": "2.5.17924",
+          "QuantConnect.Logging": "2.5.17924"
+        }
+      },
+      "QuantConnect.Optimizer.Launcher": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "hzGNjn9hrXCiB9ftj+7wZ/7D+Eg4jJV4D7Rq6dLy4JOImsdJoji1Vk0f5mpODZW4JoZreZNcq6ahlK7jUpPMYw==",
+        "dependencies": {
+          "Newtonsoft.Json": "13.0.2",
+          "QuantConnect.Common": "2.5.17924",
+          "QuantConnect.Configuration": "2.5.17924",
+          "QuantConnect.Logging": "2.5.17924",
+          "QuantConnect.Optimizer": "2.5.17924"
+        }
+      },
+      "QuantConnect.Queues": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "oi74UafQ6eWC3wr1TxADQz8ZiUaPeXSwisZfcrt3VBJFs5mI7jZe3WXubfZbK3Cip5ut0trK2HS4h/ztognCFw==",
+        "dependencies": {
+          "Newtonsoft.Json": "13.0.2",
+          "QuantConnect.Brokerages": "2.5.17924",
+          "QuantConnect.Common": "2.5.17924",
+          "QuantConnect.Configuration": "2.5.17924",
+          "QuantConnect.Logging": "2.5.17924"
+        }
+      },
+      "QuantConnect.Research": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "K2ZlbfB8BfuV6hKjiEpiWZSp2p6dUdpfjfFydqP9YI82sdrF7fJc2kQBT7C4FcTMDq7wf4poJaCFZ6his8X7gw==",
+        "dependencies": {
+          "NodaTime": "3.0.5",
+          "Plotly.NET": "5.1.0",
+          "Plotly.NET.CSharp": "0.13.0",
+          "Plotly.NET.Interactive": "5.0.0",
+          "QuantConnect.Algorithm": "2.5.17924",
+          "QuantConnect.Algorithm.Framework": "2.5.17924",
+          "QuantConnect.Api": "2.5.17924",
+          "QuantConnect.Common": "2.5.17924",
+          "QuantConnect.Configuration": "2.5.17924",
+          "QuantConnect.Indicators": "2.5.17924",
+          "QuantConnect.Lean.Engine": "2.5.17924",
+          "QuantConnect.Logging": "2.5.17924",
+          "QuantConnect.Queues": "2.5.17924",
+          "QuantConnect.pythonnet": "2.0.64"
+        }
+      },
+      "QuantConnect.ToolBox": {
+        "type": "Transitive",
+        "resolved": "2.5.17924",
+        "contentHash": "b3SkdFNy3L4Azb0UF3yY8o+2yromiTtp8WzGgAgJOWw0CfcvjUN32TaCU7xTPvOBps+nMYIto1TUvEZ3K4wGPQ==",
+        "dependencies": {
+          "QuantConnect.Lean.Engine": "2.5.17924"
+        }
+      },
+      "RestSharp": {
+        "type": "Transitive",
+        "resolved": "106.12.0",
+        "contentHash": "irOsQHe5nTJB0BKxGQnTX1dsgCPl5dLTxvL7gbl98JiFPiHMN4wpFyUG/66ZpaFCsIrPKh6XwozWXlwYe9JwYQ=="
+      },
+      "SharpZipLib": {
+        "type": "Transitive",
+        "resolved": "1.3.3",
+        "contentHash": "N8+hwhsKZm25tDJfWpBSW7EGhH/R7EMuiX+KJ4C4u+fCWVc1lJ5zg1u3S1RPPVYgTqhx/C3hxrqUpi6RwK5+Tg=="
+      },
+      "System.CommandLine": {
+        "type": "Transitive",
+        "resolved": "2.0.0-beta4.22272.1",
+        "contentHash": "1uqED/q2H0kKoLJ4+hI2iPSBSEdTuhfCYADeJrAqERmiGQ2NNacYKRNEQ+gFbU4glgVyK8rxI+ZOe1onEtr/Pg=="
+      },
+      "System.CommandLine.NamingConventionBinder": {
+        "type": "Transitive",
+        "resolved": "2.0.0-beta4.22272.1",
+        "contentHash": "ux2eUA/syF+JtlpMDc/Lsd6PBIBuwjH3AvHnestoh5uD0WKT5b+wkQxDWVCqp9qgVjMBTLNhX19ZYFtenunt9A==",
+        "dependencies": {
+          "System.CommandLine": "2.0.0-beta4.22272.1"
+        }
+      },
+      "System.ComponentModel.Annotations": {
+        "type": "Transitive",
+        "resolved": "4.7.0",
+        "contentHash": "0YFqjhp/mYkDGpU0Ye1GjE53HMp9UVfGN7seGpAMttAC0C40v5gw598jCgpbBLMmCo0E5YRLBv5Z2doypO49ZQ=="
+      },
+      "System.ComponentModel.Composition": {
+        "type": "Transitive",
+        "resolved": "6.0.0",
+        "contentHash": "60Qv+F7oxomOjJeTDA5Z4iCyFbQ0B/2Mi5HT+13pxxq0lVnu2ipbWMzFB+RWKr3wWKA8BSncXr9PH/fECwMX5Q=="
+      },
+      "System.Composition": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "tRwgcAkDd85O8Aq6zHDANzQaq380cek9lbMg5Qma46u5BZXq/G+XvIYmu+UI+BIIZ9zssXLYrkTykEqxxvhcmg==",
+        "dependencies": {
+          "System.Composition.AttributedModel": "7.0.0",
+          "System.Composition.Convention": "7.0.0",
+          "System.Composition.Hosting": "7.0.0",
+          "System.Composition.Runtime": "7.0.0",
+          "System.Composition.TypedParts": "7.0.0"
+        }
+      },
+      "System.Composition.AttributedModel": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "2QzClqjElKxgI1jK1Jztnq44/8DmSuTSGGahXqQ4TdEV0h9s2KikQZIgcEqVzR7OuWDFPGLHIprBJGQEPr8fAQ=="
+      },
+      "System.Composition.Convention": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "IMhTlpCs4HmlD8B+J8/kWfwX7vrBBOs6xyjSTzBlYSs7W4OET4tlkR/Sg9NG8jkdJH9Mymq0qGdYS1VPqRTBnQ==",
+        "dependencies": {
+          "System.Composition.AttributedModel": "7.0.0"
+        }
+      },
+      "System.Composition.Hosting": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "eB6gwN9S+54jCTBJ5bpwMOVerKeUfGGTYCzz3QgDr1P55Gg/Wb27ShfPIhLMjmZ3MoAKu8uUSv6fcCdYJTN7Bg==",
+        "dependencies": {
+          "System.Composition.Runtime": "7.0.0"
+        }
+      },
+      "System.Composition.Runtime": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "aZJ1Zr5Txe925rbo4742XifEyW0MIni1eiUebmcrP3HwLXZ3IbXUj4MFMUH/RmnJOAQiS401leg/2Sz1MkApDw=="
+      },
+      "System.Composition.TypedParts": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "ZK0KNPfbtxVceTwh+oHNGUOYV2WNOHReX2AXipuvkURC7s/jPwoWfsu3SnDBDgofqbiWr96geofdQ2erm/KTHg==",
+        "dependencies": {
+          "System.Composition.AttributedModel": "7.0.0",
+          "System.Composition.Hosting": "7.0.0",
+          "System.Composition.Runtime": "7.0.0"
+        }
+      },
+      "System.Private.ServiceModel": {
+        "type": "Transitive",
+        "resolved": "4.10.3",
+        "contentHash": "BcUV7OERlLqGxDXZuIyIMMmk1PbqBblLRbAoigmzIUx/M8A+8epvyPyXRpbgoucKH7QmfYdQIev04Phx2Co08A==",
+        "dependencies": {
+          "Microsoft.Bcl.AsyncInterfaces": "5.0.0",
+          "Microsoft.Extensions.ObjectPool": "5.0.10",
+          "System.Security.Cryptography.Xml": "6.0.1"
+        }
+      },
+      "System.Reactive": {
+        "type": "Transitive",
+        "resolved": "6.0.0",
+        "contentHash": "31kfaW4ZupZzPsI5PVe77VhnvFF55qgma7KZr/E0iFTs6fmdhhG8j0mgEx620iLTey1EynOkEfnyTjtNEpJzGw=="
+      },
+      "System.Security.Cryptography.Xml": {
+        "type": "Transitive",
+        "resolved": "6.0.1",
+        "contentHash": "5e5bI28T0x73AwTsbuFP4qSRzthmU2C0Gqgg3AZ3KTxmSyA+Uhk31puA3srdaeWaacVnHhLdJywCzqOiEpbO/w==",
+        "dependencies": {
+          "System.Security.Cryptography.Pkcs": "6.0.1"
+        }
+      },
+      "System.Security.Permissions": {
+        "type": "Transitive",
+        "resolved": "4.7.0",
+        "contentHash": "dkOV6YYVBnYRa15/yv004eCGRBVADXw8qRbbNiCn/XpdJSUXkkUeIvdvFHkvnko4CdKMqG8yRHC4ox83LSlMsQ==",
+        "dependencies": {
+          "System.Windows.Extensions": "4.7.0"
+        }
+      },
+      "System.Windows.Extensions": {
+        "type": "Transitive",
+        "resolved": "4.7.0",
+        "contentHash": "CeWTdRNfRaSh0pm2gDTJFwVaXfTq6Xwv/sA887iwPTneW7oMtMlpvDIO+U60+3GWTB7Aom6oQwv5VZVUhQRdPQ==",
+        "dependencies": {
+          "System.Drawing.Common": "4.7.0"
+        }
+      }
+    }
+  }
+}

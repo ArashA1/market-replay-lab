@@ -1,0 +1,1019 @@
+schema_version = 1
+
+[[requirements]]
+id = "REQ-GOV-001"
+title = "Durable machine-readable requirements ledger and governance"
+description = "Maintain a versioned requirement ledger, issued-ID registry, and validation contract."
+user_value = "Roadmap decisions stay auditable and implementation scope stays durable."
+status = "implemented"
+owner = "Milestone 3"
+dependencies = []
+acceptance_criteria = ["Ledger schema, allowed statuses, registry equality, and required coverage validate."]
+consequential_risks = ["Undocumented scope changes can bypass review."]
+unresolved_decisions = []
+roadmap_anchor = "M3 requirements durability reconciliation"
+adr_links = ["docs/decisions/0001-modular-monolith.md"]
+test_links = ["tests/contracts/test_requirements_registry.py"]
+implementation_evidence = ["docs/requirements/ledger.toml", "docs/requirements/README.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-GOV-002"
+title = "Mandatory feature disposition, stable IDs, and deferred-requirement retention"
+description = "Capture every requested feature under an issued ID before implementation and retain deferred records."
+user_value = "Future work cannot silently disappear or expand the active milestone."
+status = "implemented"
+owner = "Milestone 3"
+dependencies = ["REQ-GOV-001"]
+acceptance_criteria = ["Registry is IDs-only, unique, and equal to ledger issuance order.", "Disposition rules are documented and tested."]
+consequential_risks = ["ID reuse or deletion hides product decisions."]
+unresolved_decisions = []
+roadmap_anchor = "M3 requirements durability reconciliation"
+adr_links = ["docs/decisions/0001-modular-monolith.md"]
+test_links = ["tests/contracts/test_requirements_registry.py"]
+implementation_evidence = ["docs/requirements/id-registry.txt", "AGENTS.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-PROVIDER-001"
+title = "Provider-neutral domain, ports, fixtures, and replaceable adapters"
+description = "Historical data contracts must remain inward-owned and source-neutral."
+user_value = "Market sources can be changed without replacing strategy logic."
+status = "implemented"
+owner = "Milestone 3"
+dependencies = ["REQ-GOV-001", "REQ-SEC-001"]
+acceptance_criteria = ["Domain and ports contain no provider credential or live-client dependency."]
+consequential_risks = ["Provider semantics could leak into permanent strategy logic."]
+unresolved_decisions = []
+roadmap_anchor = "M3 historical equities and first scanner"
+adr_links = ["docs/decisions/0001-modular-monolith.md", "docs/decisions/0003-domain-model-boundaries.md"]
+test_links = ["tests/contracts/test_historical_ports.py", "tests/architecture/test_dependency_boundaries.py"]
+implementation_evidence = ["src/ai_trading_lab/domain/historical.py", "src/ai_trading_lab/application/ports/historical.py", "docs/evidence/milestone-3-data-provenance.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-PROVIDER-002"
+title = "Provider evaluation matrix and FMP documentation-level evaluation"
+description = "Record candidate provider evidence, unknowns, and an FMP documentation-only non-adoption evaluation."
+user_value = "Data-source decisions are comparable without assuming entitlement or rights."
+status = "implemented"
+owner = "Milestone 3"
+dependencies = ["REQ-GOV-001"]
+acceptance_criteria = ["Matrix covers named candidates, required evidence fields, unknowns, and an FMP market-data-provider documentation-level evaluation."]
+consequential_risks = ["Unverified source claims could be mistaken for an approved provider."]
+unresolved_decisions = ["No provider adoption is selected."]
+roadmap_anchor = "M3 one evaluated market-data provider"
+adr_links = ["docs/decisions/0001-modular-monolith.md"]
+test_links = ["tests/contracts/test_requirements_registry.py"]
+implementation_evidence = ["docs/requirements/provider-matrix.toml"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-PROVIDER-003"
+title = "Data Subscription ROI Gate"
+description = "Require preregistered, measurable evidence before paid data adoption."
+user_value = "Subscription spending follows research value rather than vendor availability."
+status = "implemented"
+owner = "Milestone 3"
+dependencies = ["REQ-GOV-001", "REQ-PROVIDER-002"]
+acceptance_criteria = ["Governance defaults paid-source decisions to defer or reject absent measured evidence."]
+consequential_risks = ["Cost, legal, and operational commitments could precede evidence."]
+unresolved_decisions = []
+roadmap_anchor = "M3 one evaluated market-data provider"
+adr_links = ["docs/decisions/0001-modular-monolith.md"]
+test_links = ["tests/contracts/test_requirements_registry.py"]
+implementation_evidence = ["docs/requirements/README.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-SEC-001"
+title = "Entitlement verification and prohibition on unauthorized work/private credentials"
+description = "Use no private credentials or unauthorised data; verify terms before any source use."
+user_value = "Research avoids legal and security violations."
+status = "implemented"
+owner = "Milestone 3"
+dependencies = ["REQ-GOV-001"]
+acceptance_criteria = ["Provider matrix and governance require explicit entitlement, project-use, and redistribution evidence."]
+consequential_risks = ["Unauthorized acquisition or private credentials could expose data and accounts."]
+unresolved_decisions = []
+roadmap_anchor = "M3 historical research only"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = ["tests/contracts/test_requirements_registry.py"]
+implementation_evidence = ["docs/requirements/README.md", "docs/requirements/provider-matrix.toml", "docs/evidence/milestone-3-data-provenance.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-MARKET-001"
+title = "Versioned historical daily OHLCV for US stocks and ETFs"
+description = "Retain auditable historical daily market observations with an explicit source price-basis status."
+user_value = "Historical research can reproduce its input dataset."
+status = "implemented"
+owner = "Milestone 3"
+dependencies = ["REQ-PROVIDER-001", "REQ-SEC-001"]
+acceptance_criteria = ["A legally redistributable real stock-and-ETF sample passes checksum/parser validation while unverified adjustment status blocks unadjusted scanner/backtest use."]
+consequential_risks = ["Unauthorized, revised, or fabricated market data invalidates research."]
+unresolved_decisions = []
+roadmap_anchor = "M3 auditable historical US stock/ETF data"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = ["tests/unit/application/test_historical_fixtures.py", "tests/unit/adapters/test_duckdb_historical.py", "tests/e2e/test_historical_research_cli.py"]
+implementation_evidence = ["tests/fixtures/milestone3/raw/AAPL.csv", "tests/fixtures/milestone3/raw/SPY.csv", "docs/evidence/milestone-3-data-provenance.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-MARKET-002"
+title = "Versioned trading sessions and exchange-calendar provenance"
+description = "Represent completed exchange sessions with provenance and availability."
+user_value = "Signals and fills use real session ordering."
+status = "implemented"
+owner = "Milestone 3"
+dependencies = ["REQ-MARKET-001"]
+acceptance_criteria = ["Calendar sessions and their provenance are immutable and point-in-time queryable, with US closures and America/New_York regular-hours UTC conversion tested."]
+consequential_risks = ["Calendar leakage creates impossible signal or fill timing."]
+unresolved_decisions = []
+roadmap_anchor = "M3 calendars and quality/provenance"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = ["tests/unit/domain/test_historical.py", "tests/unit/application/test_historical_fixtures.py"]
+implementation_evidence = ["src/ai_trading_lab/domain/historical.py", "src/ai_trading_lab/application/historical_fixtures.py"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-MARKET-003"
+title = "Symbol history, corporate actions, delistings, and point-in-time universe membership"
+description = "Preserve identity continuity and historical membership without survivorship leakage."
+user_value = "Scanner and backtest histories remain explainable despite market lifecycle events."
+status = "implemented"
+owner = "Milestone 3"
+dependencies = ["REQ-MARKET-001", "REQ-MARKET-002"]
+acceptance_criteria = ["Symbol change by stable identity, split, visible dividend, delisting unavailable fill, conflicts, and membership boundaries are tested."]
+consequential_risks = ["Ticker reuse, actions, conflicts, and future membership can leak into earlier data."]
+unresolved_decisions = []
+roadmap_anchor = "M3 symbol history, corporate actions, quality/provenance"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = ["tests/unit/application/test_historical_fixtures.py", "tests/unit/application/test_historical_research.py"]
+implementation_evidence = ["src/ai_trading_lab/domain/historical.py", "src/ai_trading_lab/application/historical_fixtures.py"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-SCANNER-001"
+title = "Explainable daily momentum/relative-volume ranking"
+description = "Rank eligible instruments deterministically from completed historical daily sessions."
+user_value = "Research candidates retain components, exclusions, and versions."
+status = "implemented"
+owner = "Milestone 3"
+dependencies = ["REQ-MARKET-001", "REQ-MARKET-002", "REQ-MARKET-003"]
+acceptance_criteria = ["Twenty-session momentum and RVOL are independently tested, point-in-time capped at the selected close, ordered deterministically, and abstain on retained conflict, quality, or price-basis failures."]
+consequential_risks = ["Look-ahead, conflict suppression, or non-determinism can produce invalid ranks."]
+unresolved_decisions = []
+roadmap_anchor = "M3 first reproducible momentum/relative-volume scanner"
+adr_links = ["docs/decisions/0002-point-in-time-data.md", "docs/decisions/0003-domain-model-boundaries.md"]
+test_links = ["tests/unit/application/test_historical_research.py", "tests/e2e/test_historical_research_cli.py"]
+implementation_evidence = ["src/ai_trading_lab/application/historical_research.py", "src/ai_trading_lab/interfaces/historical_research.py"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-BACKTEST-001"
+title = "Costed next-session baseline backtest with no same-bar fills"
+description = "Measure a deterministic experimental baseline using only completed information and explicit costs."
+user_value = "Results expose their assumptions without profitability claims."
+status = "implemented"
+owner = "Milestone 3"
+dependencies = ["REQ-SCANNER-001"]
+acceptance_criteria = ["Next-session entries, five-session exits, 15bps costs, visible dividends, delisting/missing unavailable fills, benchmark parity, complete fill audit, and experimental label are tested."]
+consequential_risks = ["Same-bar fills, missing fills, or cost omission create false performance evidence."]
+unresolved_decisions = []
+roadmap_anchor = "M3 baseline backtest"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = ["tests/unit/application/test_historical_research.py", "tests/e2e/test_historical_research_cli.py"]
+implementation_evidence = ["src/ai_trading_lab/application/historical_research.py", "src/ai_trading_lab/domain/historical.py"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-EARN-001"
+title = "Point-in-time consensus acquisition, revisions, and provider timestamps"
+description = "Acquire consensus estimates with revision and availability evidence."
+user_value = "Future earnings research can distinguish known estimates from hindsight."
+status = "active"
+owner = "Milestone 4"
+dependencies = ["REQ-MARKET-001"]
+acceptance_criteria = ["M4 records immutable estimate versions and provider timestamps."]
+consequential_risks = ["Revision leakage can invalidate earnings research."]
+unresolved_decisions = ["Provider, entitlement, and any source connection remain unselected."]
+roadmap_anchor = "M4 earnings calendar and source acquisition"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = ["tests/unit/domain/test_public_signals.py", "tests/unit/application/test_public_signal_acquisition.py"]
+implementation_evidence = ["src/ai_trading_lab/domain/public_signals.py", "src/ai_trading_lab/application/ports/public_signals.py", "docs/evidence/milestone-4-public-signal-acquisition.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-EARN-002"
+title = "Company IR, SEC EDGAR, approved newswire, and consolidated-feed acquisition"
+description = "Add source-specific, permissioned acquisition adapters only after M4 approval."
+user_value = "Future research uses attributable source evidence."
+status = "active"
+owner = "Milestone 4"
+dependencies = ["REQ-SEC-001"]
+acceptance_criteria = ["M4 validates source permissions, provenance, and untrusted-content handling."]
+consequential_risks = ["Source content or scraper behavior could cross trust boundaries."]
+unresolved_decisions = ["Source-specific compliance review, terms, entitlement, and any source connection remain required."]
+roadmap_anchor = "M4 earnings calendar and source acquisition"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = ["tests/unit/adapters/test_public_signal_adapters.py", "tests/unit/application/test_public_signal_acquisition.py", "tests/contracts/test_public_signal_ports.py"]
+implementation_evidence = ["src/ai_trading_lab/adapters/public_signals.py", "src/ai_trading_lab/adapters/storage/public_signal_metadata.py", "docs/evidence/milestone-4-public-signal-acquisition.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-EARN-003"
+title = "Fundamental and valuation earnings analysis"
+description = "Analyze earnings, guidance, cash flow, valuation, positioning, and sector context."
+user_value = "Future research gains auditable fundamentals context."
+status = "implemented"
+owner = "Milestone 5"
+dependencies = ["REQ-EARN-001", "REQ-EARN-002"]
+acceptance_criteria = ["M5 defines typed, attributable analysis with document-bound provenance and numeric precision, without invented values."]
+consequential_risks = ["Non-point-in-time or fabricated fundamentals create false signals."]
+unresolved_decisions = []
+roadmap_anchor = "M5 earnings extraction and recommendations"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = ["tests/unit/domain/test_earnings.py", "tests/unit/domain/test_recommendations.py"]
+implementation_evidence = ["src/ai_trading_lab/domain/earnings.py", "src/ai_trading_lab/domain/timing.py", "src/ai_trading_lab/application/earnings_analysis.py", "docs/evidence/milestone-5-synthetic-replay.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-EARN-004"
+title = "Synthetic replay and generalizable mixed/negative earnings verdict"
+description = "Use fully synthetic positive, mixed, and negative replay evidence to test generalizable verdict states; AAOI is only an optional future regression after an authoritative source and sufficient project-use and redistribution rights are documented."
+user_value = "Future replay findings remain reproducible and do not overfit a single company."
+status = "implemented"
+owner = "Milestone 5"
+dependencies = ["REQ-EARN-001", "REQ-EARN-002", "REQ-EARN-003"]
+acceptance_criteria = ["M5 uses only fictitious synthetic EQUITY issuers and symbols to test positive, mixed, and negative verdict states without a profitability claim."]
+consequential_risks = ["Anecdotal replay data can become an unsupported strategy claim."]
+unresolved_decisions = ["AAOI remains an optional future regression only after authoritative-source provenance and sufficient project-use and redistribution rights are documented."]
+roadmap_anchor = "M5 earnings extraction and recommendations"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = ["tests/unit/domain/test_earnings.py"]
+implementation_evidence = ["tests/fixtures/milestone5/positive-earnings.xml", "tests/fixtures/milestone5/mixed-earnings.xml", "tests/fixtures/milestone5/negative-earnings.xml", "docs/evidence/milestone-5-synthetic-replay.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-EARN-005"
+title = "Earnings Reaction Dislocation state machine"
+description = "Model candidate, confirmed, invalidated, and unresolved reaction states."
+user_value = "Future earnings output explicitly represents uncertainty."
+status = "implemented"
+owner = "Milestone 5"
+dependencies = ["REQ-EARN-003"]
+acceptance_criteria = ["M5 tests every state transition and abstention path."]
+consequential_risks = ["Unresolved data could be presented as a tradeable conclusion."]
+unresolved_decisions = []
+roadmap_anchor = "M5 earnings extraction and recommendations"
+adr_links = ["docs/decisions/0003-domain-model-boundaries.md"]
+test_links = ["tests/unit/domain/test_earnings.py"]
+implementation_evidence = ["src/ai_trading_lab/domain/earnings.py", "src/ai_trading_lab/application/earnings_analysis.py"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-ACTION-001"
+title = "Move-Consumed and Actionability Gate"
+description = "Assess attainable prices, liquidity, spread, borrow, slippage, and remaining opportunity."
+user_value = "Future candidates distinguish interesting evidence from actionable research."
+status = "implemented"
+owner = "Milestone 5"
+dependencies = ["REQ-EARN-005"]
+acceptance_criteria = ["M5 applies deterministic actionability gates against the complete recommendation evidence context and records abstentions."]
+consequential_risks = ["A consumed move or illiquid market could be mistaken for opportunity."]
+unresolved_decisions = []
+roadmap_anchor = "M5 earnings extraction and recommendations"
+adr_links = ["docs/decisions/0003-domain-model-boundaries.md"]
+test_links = ["tests/unit/domain/test_earnings.py"]
+implementation_evidence = ["src/ai_trading_lab/domain/earnings.py", "src/ai_trading_lab/application/earnings_analysis.py"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-VALIDATION-001"
+title = "Saved-event delay replay with realistic costs and revised-data protection"
+description = "Replay saved events at specified delays using point-in-time records and costs."
+user_value = "Future validation measures latency assumptions rather than inventing fills."
+status = "implemented"
+owner = "Milestone 6"
+dependencies = ["REQ-EARN-004", "REQ-BACKTEST-001"]
+acceptance_criteria = ["M6 reports the exact deterministic 1/5/15/30/60-second saved-event reference delays under explicit event/replay as-of values and five independent knowledge cutoffs.", "Only knowable available reference observations receive finite Decimal one-side cost estimates; late, unknown, unavailable, conflicted, incomplete, and superseded revisions remain retained exclusions.", "Immutable revision lineages prevent later corrections from rewriting an earlier replay result, and versioned configuration, code, data, and cost inputs produce a canonical manifest and reproducible SHA-256 digests.", "The local replay is trading-disabled and reports no fills, round trips, P&L, market performance, or profitability conclusion."]
+consequential_risks = ["Latency and revised data can produce invalid validation outcomes."]
+unresolved_decisions = []
+roadmap_anchor = "M6 saved-event delay replay (local-only, trading-disabled)"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = ["tests/unit/domain/test_saved_event_delay_replay.py", "tests/unit/application/test_local_delay_replay.py", "tests/contracts/test_delay_replay_contracts.py"]
+implementation_evidence = ["src/ai_trading_lab/domain/delay_replay.py", "src/ai_trading_lab/application/delay_replay.py", "tests/fixtures/milestone6/fictitious-delay-replay.json", "docs/evidence/milestone-6-delay-replay.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-RESEARCH-001"
+title = "Reproducible research intake, walk-forward partitions, and untouched holdout"
+description = "Bind a trading-disabled research experiment to canonical configuration, snapshot, code, cost, split, identity, and point-in-time inputs; expose deterministic purged walk-forward partitions while sealing the untouched holdout until exact fingerprint revalidation."
+user_value = "Strategy research has a reproducible, framework-independent guard against look-ahead and holdout leakage."
+status = "implemented"
+owner = "Milestone 6"
+dependencies = ["REQ-VALIDATION-001"]
+acceptance_criteria = ["Canonical intake uses stable ExperimentId, StrategyRef, InstrumentId, version references, UTC timestamps, five independent knowledge cutoffs, type-tagged non-float configuration, and mandatory trading_enabled=False.", "The existing 65-session fixture produces exactly two expanding folds with train/purge/validation/embargo ranges 0-24/25-29/30-34/35-39 and 0-34/35-39/40-44/45-49, followed by holdout purge 50-54 and untouched holdout 55-64.", "The pre-holdout result retains a digest-bound complete point-in-time HistoricalSnapshot projection with no session, bar, or action from the untouched holdout; complete visible revision histories and unresolved conflict gates apply without dropping action, membership, or identity evidence.", "Release revalidates the exact intake, canonical source snapshot, configuration, code version, versioned Decimal cost policy, split policy/plan, prepared audit-unit digest, seal, request fingerprint, and trading-disabled state, then atomically claims the stable raw holdout identity through an application-owned ledger so a changed configuration cannot release it again.", "The slice remains framework-independent, local-only, and contains no vectorbt, provider, credential, recommendation, order, broker, execution, performance, or profitability surface."]
+consequential_risks = ["Incorrect purge, embargo, or cutoff handling can create look-ahead leakage.", "A weak release binding can expose or silently reuse an optimized untouched holdout."]
+unresolved_decisions = ["Optional vectorbt hypothesis screening is the immediately following bounded slice under REQ-RESEARCH-003 and is not integrated here."]
+roadmap_anchor = "M6 reproducible research intake, walk-forward testing, and untouched holdout"
+adr_links = ["docs/decisions/0001-modular-monolith.md", "docs/decisions/0002-point-in-time-data.md", "docs/decisions/0003-domain-model-boundaries.md"]
+test_links = ["tests/unit/domain/test_research_validation.py", "tests/unit/application/test_research_validation_application.py"]
+implementation_evidence = ["src/ai_trading_lab/domain/research_validation.py", "src/ai_trading_lab/application/research_validation.py", "src/ai_trading_lab/application/ports/research_validation.py", "docs/evidence/milestone-6-research-validation.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-VALIDATION-002"
+title = "Independent LEAN reimplementation and event-driven validation"
+description = "Independently validate promoted research through a replaceable engine."
+user_value = "Future evidence does not rely on a single backtest implementation."
+status = "active"
+owner = "Milestone 7"
+dependencies = ["REQ-RESEARCH-001"]
+acceptance_criteria = [
+    "M7 Slice 1 accepts only a digest-bound PreHoldoutResearchValidation projection for sessions 0-54 and exports no untouched-holdout session, observation, seal, commitment, release request, or release authority.",
+    "A pinned outward LEAN adapter independently reproduces all six canonical pre-holdout momentum/RVOL scans and compares schedules, raw inputs, components, exclusions, ranks, and versions using precision-28 ROUND_HALF_EVEN values quantized to 18 decimal places.",
+    "The independent engine executes only the fixed 2022-03-09 signal cohort with next-session MOO entry and five-completed-session MOC exit under deterministic long-only cash, exposure, whole-share, fee, and slippage controls.",
+    "Canonical evidence retains sessions, signals, orders, fills, fees, slippage, cash, holdings, and portfolio value; two independent executions must have the same SHA-256 digest.",
+    "A mismatch or engine error retains evidence, fails closed, and cannot recommend, promote, release a holdout, call a provider or broker, or authorize live execution.",
+]
+consequential_risks = ["One engine's assumptions can mask errors."]
+unresolved_decisions = []
+roadmap_anchor = "M7 independent LEAN validation"
+adr_links = ["docs/decisions/0001-modular-monolith.md"]
+test_links = [
+    "tests/unit/domain/test_independent_validation_models.py",
+    "tests/unit/application/test_independent_validation.py",
+    "tests/unit/adapters/test_lean_validation_adapter.py",
+    "tests/contracts/test_independent_validation_contracts.py",
+    "tests/e2e/test_lean_validation_cli.py",
+]
+implementation_evidence = [
+    "src/ai_trading_lab/domain/independent_validation.py",
+    "src/ai_trading_lab/application/independent_validation.py",
+    "src/ai_trading_lab/application/ports/independent_validation.py",
+    "src/ai_trading_lab/adapters/research_engines/lean.py",
+    "src/ai_trading_lab/interfaces/lean_validation.py",
+    "global.json",
+    "validation/lean/LeanValidation.csproj",
+    "docs/evidence/milestone-7-lean-validation.md",
+]
+supersession_target = ""
+disposition_reason = "Active for the approved bounded Milestone 7 Slice 1 independent-validation implementation; later Milestone 7 work remains unimplemented."
+
+[[requirements]]
+id = "REQ-LATENCY-001"
+title = "After-hours preload and ten-minute critical-window latency measurement"
+description = "Measure timestamps and issue deterministic preliminary research alerts after releases."
+user_value = "Future latency claims can be audited."
+status = "deferred"
+owner = "Milestone 8"
+dependencies = ["REQ-VALIDATION-001"]
+acceptance_criteria = ["M8 records detailed timestamps and validates measured latency."]
+consequential_risks = ["Unmeasured timing can create misleading alert claims."]
+unresolved_decisions = []
+roadmap_anchor = "M8 equities-first local shadow V1"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred to its roadmap milestone."
+
+[[requirements]]
+id = "REQ-LATENCY-002"
+title = "Premarket expansion without weakening after-hours priority"
+description = "Consider later premarket coverage after the after-hours evidence gate."
+user_value = "Future coverage expands only when its current safety priority is preserved."
+status = "deferred"
+owner = "Future post-M8"
+dependencies = ["REQ-LATENCY-001"]
+acceptance_criteria = ["Future work documents why after-hours safeguards remain intact."]
+consequential_risks = ["Broader hours can dilute critical release-time controls."]
+unresolved_decisions = []
+roadmap_anchor = "Future after M8"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred pending post-M8 evidence."
+
+[[requirements]]
+id = "REQ-POSITION-001"
+title = "Position-aware protection and do-not-chase recommendations"
+description = "Provide position-aware profit protection, recovery, thesis, and cut-loss research states."
+user_value = "Future recommendations communicate risk-aware alternatives."
+status = "deferred"
+owner = "Milestone 8"
+dependencies = ["REQ-ACTION-001"]
+acceptance_criteria = ["M8 has deterministic, tested position-aware states without execution authority."]
+consequential_risks = ["Position context could become an unreviewed execution decision."]
+unresolved_decisions = []
+roadmap_anchor = "M8 equities-first local shadow V1"
+adr_links = ["docs/decisions/0003-domain-model-boundaries.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred to its roadmap milestone."
+
+[[requirements]]
+id = "REQ-ALERT-001"
+title = "Typed concise alert payloads"
+description = "Distinguish candidate, confirmation, observation, entry consideration, protection, and exit."
+user_value = "Future alerts preserve the meaning and uncertainty of a research state."
+status = "deferred"
+owner = "Milestone 8"
+dependencies = ["REQ-EARN-005"]
+acceptance_criteria = ["M8 defines typed payloads with no broker action capability."]
+consequential_risks = ["Ambiguous alerts can be interpreted as unauthorized trade instructions."]
+unresolved_decisions = []
+roadmap_anchor = "M8 equities-first local shadow V1"
+adr_links = ["docs/decisions/0003-domain-model-boundaries.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred to its roadmap milestone."
+
+[[requirements]]
+id = "REQ-EXTENDED-001"
+title = "Extended-hours liquidity and reversal constraints"
+description = "Model fragmented extended-hours liquidity, spreads, shares, and reversals."
+user_value = "Future research surfaces extended-hours uncertainty explicitly."
+status = "deferred"
+owner = "Milestone 8"
+dependencies = ["REQ-LATENCY-001"]
+acceptance_criteria = ["M8 validates availability and abstention constraints for extended hours."]
+consequential_risks = ["Thin or fragmented markets can create impossible execution assumptions."]
+unresolved_decisions = []
+roadmap_anchor = "M8 equities-first local shadow V1"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred to its roadmap milestone."
+
+[[requirements]]
+id = "REQ-SIGNAL-001"
+title = "Day-trade and swing signal families"
+description = "Represent separate day-trade and swing research signal families."
+user_value = "Future strategy horizons remain explicit."
+status = "deferred"
+owner = "Milestone 8"
+dependencies = ["REQ-VALIDATION-001"]
+acceptance_criteria = ["M8 keeps horizon, evidence, and risk inputs distinct and tested."]
+consequential_risks = ["Mixed horizons can hide incompatible risk assumptions."]
+unresolved_decisions = []
+roadmap_anchor = "M8 equities-first local shadow V1"
+adr_links = ["docs/decisions/0003-domain-model-boundaries.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred to its roadmap milestone."
+
+[[requirements]]
+id = "REQ-TICKET-001"
+title = "Research and trade-decision tickets"
+description = "Record attributable research and trade-decision ticket states."
+user_value = "Future decisions are auditable without becoming orders."
+status = "deferred"
+owner = "Milestone 8"
+dependencies = ["REQ-ALERT-001"]
+acceptance_criteria = ["M8 tickets retain evidence and abstention state without execution commands."]
+consequential_risks = ["A ticket could be confused with a broker instruction."]
+unresolved_decisions = []
+roadmap_anchor = "M8 equities-first local shadow V1"
+adr_links = ["docs/decisions/0003-domain-model-boundaries.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred to its roadmap milestone."
+
+[[requirements]]
+id = "REQ-OPTIONS-001"
+title = "Options analytics and next-session handling"
+description = "Analyze options only after an underlying thesis and bounded-risk logic exist."
+user_value = "Future options research has explicit risk and session constraints."
+status = "deferred"
+owner = "Milestone 9"
+dependencies = ["REQ-SIGNAL-001"]
+acceptance_criteria = ["M9 validates defined-risk options analytics and next-session behavior."]
+consequential_risks = ["Options complexity can introduce unbounded or unsupported exposure."]
+unresolved_decisions = []
+roadmap_anchor = "M9 options intelligence"
+adr_links = ["docs/decisions/0003-domain-model-boundaries.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred to its roadmap milestone."
+
+[[requirements]]
+id = "REQ-INTERFACE-001"
+title = "Replaceable Telegram/conversational interface evaluation"
+description = "Evaluate interfaces as non-authoritative consumers of the core."
+user_value = "Future interaction layers remain removable and low authority."
+status = "deferred"
+owner = "Milestone 10"
+dependencies = ["REQ-ALERT-001"]
+acceptance_criteria = ["M10 evaluates pinned interfaces with no risk or broker authority."]
+consequential_risks = ["An agent interface could gain undeserved financial authority."]
+unresolved_decisions = []
+roadmap_anchor = "M10 External UI evaluation"
+adr_links = ["docs/decisions/0001-modular-monolith.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred to its roadmap milestone."
+
+[[requirements]]
+id = "REQ-POSITION-002"
+title = "Broker-sourced positions, P&L, and borrow availability"
+description = "Add bounded broker-sourced account awareness after an explicit later approval."
+user_value = "Future research can distinguish account context from external estimates."
+status = "deferred"
+owner = "Milestone 11"
+dependencies = ["REQ-POSITION-001"]
+acceptance_criteria = ["M11 uses dedicated read-only scope and deterministic boundary tests."]
+consequential_risks = ["Private account data and broker authorization are critical trust boundaries."]
+unresolved_decisions = ["Broker and least-privilege permissions remain unselected."]
+roadmap_anchor = "M11 Webull sandbox/read-only/order preview"
+adr_links = ["docs/decisions/0001-modular-monolith.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred to its roadmap milestone."
+
+[[requirements]]
+id = "REQ-BROKER-001"
+title = "Webull sandbox/read-only/order preview"
+description = "Add a narrowly scoped broker adapter for sandbox, read-only data, and previews."
+user_value = "Future users can inspect typed previews without order placement."
+status = "deferred"
+owner = "Milestone 11"
+dependencies = ["REQ-POSITION-002"]
+acceptance_criteria = ["M11 confirms official support, dedicated permissions, and no placement capability."]
+consequential_risks = ["Broker access could bypass the deterministic core or expose accounts."]
+unresolved_decisions = ["Official support and entitlement are unverified."]
+roadmap_anchor = "M11 Webull sandbox/read-only/order preview"
+adr_links = ["docs/decisions/0001-modular-monolith.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred to its roadmap milestone."
+
+[[requirements]]
+id = "REQ-ALERT-002"
+title = "Telegram/iPhone-compatible delivery"
+description = "Deliver notify-only alerts through an approved interface boundary."
+user_value = "Future alerts may reach the user without acquiring trading authority."
+status = "deferred"
+owner = "Milestone 12"
+dependencies = ["REQ-INTERFACE-001"]
+acceptance_criteria = ["M12 validates delivery retries and maintains notify-only behavior."]
+consequential_risks = ["Delivery integration could introduce credentials or unintended action paths."]
+unresolved_decisions = []
+roadmap_anchor = "M12 notify-only VPS, Telegram, PostgreSQL, and durable jobs"
+adr_links = ["docs/decisions/0001-modular-monolith.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred to its roadmap milestone."
+
+[[requirements]]
+id = "REQ-SCANNER-002"
+title = "Hosted 24/7 market/news scanner and durable monitoring"
+description = "Host monitoring only after deployment and data retention controls are approved."
+user_value = "Future research monitoring can be durable without becoming an execution service."
+status = "deferred"
+owner = "Milestone 12"
+dependencies = ["REQ-ALERT-002"]
+acceptance_criteria = ["M12 validates durable monitoring with no broker submission capability."]
+consequential_risks = ["Hosting broadens egress, credential, and unattended-operation risk."]
+unresolved_decisions = []
+roadmap_anchor = "M12 notify-only VPS, Telegram, PostgreSQL, and durable jobs"
+adr_links = ["docs/decisions/0001-modular-monolith.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred to its roadmap milestone."
+
+[[requirements]]
+id = "REQ-DEPLOY-001"
+title = "Notify-only VPS, PostgreSQL, durable jobs, security, backups, and monitoring"
+description = "Deploy research-only infrastructure with least privilege and recovery evidence."
+user_value = "Future persistent research has operational safeguards."
+status = "deferred"
+owner = "Milestone 12"
+dependencies = ["REQ-SCANNER-002"]
+acceptance_criteria = ["M12 verifies security, backups, monitoring, and no unrestricted execution."]
+consequential_risks = ["Deployment can expose data, credentials, and new financial authority paths."]
+unresolved_decisions = ["Hosting and credential design remain unapproved."]
+roadmap_anchor = "M12 notify-only VPS, Telegram, PostgreSQL, and durable jobs"
+adr_links = ["docs/decisions/0001-modular-monolith.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred to its roadmap milestone."
+
+[[requirements]]
+id = "REQ-VALIDATION-003"
+title = "Extended shadow testing, false-positive tracking, calibration, and remaining-opportunity measurement"
+description = "Measure live-shadow outcomes and recalibrate or abstain under degradation."
+user_value = "Future strategy claims remain evidence-bound."
+status = "deferred"
+owner = "Milestone 13"
+dependencies = ["REQ-VALIDATION-001", "REQ-SCANNER-002"]
+acceptance_criteria = ["M13 records false positives, calibration, and demotion paths."]
+consequential_risks = ["Uncalibrated outputs can look more reliable than evidence supports."]
+unresolved_decisions = []
+roadmap_anchor = "M13 extended shadow testing and calibration"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred to its roadmap milestone."
+
+[[requirements]]
+id = "REQ-DISCLOSURE-001"
+title = "Insider and congressional acquisition followed by separate scoring"
+description = "Acquire disclosures then score them separately from other dimensions."
+user_value = "Future public disclosures remain attributable and non-authoritative."
+status = "implemented"
+owner = "Milestone 4→Milestone 5"
+dependencies = ["REQ-EARN-002"]
+acceptance_criteria = ["M4 acquires point-in-time records and M5 scores dimensions separately."]
+consequential_risks = ["Disclosure lag or narrative bias can create false hindsight signals."]
+unresolved_decisions = ["No public disclosure source is connected; live source compliance and entitlement remain required."]
+roadmap_anchor = "M4 public signals and M5 recommendations"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = ["tests/unit/domain/test_public_signals.py", "tests/unit/application/test_public_signal_acquisition.py", "tests/unit/domain/test_earnings.py", "tests/unit/domain/test_ranking.py"]
+implementation_evidence = ["src/ai_trading_lab/domain/public_signals.py", "src/ai_trading_lab/adapters/storage/public_signal_metadata.py", "src/ai_trading_lab/domain/earnings.py", "src/ai_trading_lab/domain/scoring.py", "docs/evidence/milestone-4-public-signal-acquisition.md", "docs/evidence/milestone-5-synthetic-replay.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-EVENT-001"
+title = "Truth Social and other permitted event-source adapters"
+description = "Evaluate permitted public event-source adapters as untrusted data boundaries."
+user_value = "Future event research preserves provenance and source controls."
+status = "deferred"
+owner = "Milestone 4"
+dependencies = ["REQ-EARN-002"]
+acceptance_criteria = ["M4 documents permission, isolation, provenance, and no order initiation."]
+consequential_risks = ["External content can be hostile or policy-changing if trusted as instructions."]
+unresolved_decisions = ["Permitted source terms remain unverified."]
+roadmap_anchor = "M4 public signals acquisition"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred to its roadmap milestone."
+
+[[requirements]]
+id = "REQ-SEMANTIC-001"
+title = "PostgreSQL/pgvector historical semantic analog search"
+description = "Add semantic historical analog retrieval only after the durable deployment boundary exists."
+user_value = "Future research can retrieve attributable historical analogs."
+status = "deferred"
+owner = "Future after Milestone 12"
+dependencies = ["REQ-DEPLOY-001"]
+acceptance_criteria = ["Future work validates retrieval separately from factual and risk authority."]
+consequential_risks = ["Semantic similarity can be mistaken for evidence or decision authority."]
+unresolved_decisions = []
+roadmap_anchor = "Future semantic retrieval"
+adr_links = ["docs/decisions/0001-modular-monolith.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred until after M12."
+
+[[requirements]]
+id = "REQ-SIGNAL-002"
+title = "Long-horizon signals"
+description = "Research long-horizon signal families under a future evidence plan."
+user_value = "Future horizons can be added without overloading short-term logic."
+status = "deferred"
+owner = "Future research"
+dependencies = ["REQ-VALIDATION-003"]
+acceptance_criteria = ["Future work defines separate data, horizon, and validation evidence."]
+consequential_risks = ["Horizon mixing can conceal incompatible assumptions."]
+unresolved_decisions = []
+roadmap_anchor = "Future research"
+adr_links = ["docs/decisions/0003-domain-model-boundaries.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred pending future research evidence."
+
+[[requirements]]
+id = "REQ-THEME-001"
+title = "Industry and theme states"
+description = "Represent detected, candidate, confirmed, weakening, and invalidated themes."
+user_value = "Future thematic research can preserve state and uncertainty."
+status = "deferred"
+owner = "Future post-Milestone 5"
+dependencies = ["REQ-EARN-003"]
+acceptance_criteria = ["Future work validates all state transitions and data provenance."]
+consequential_risks = ["Narrative themes can be mistaken for confirmed facts."]
+unresolved_decisions = []
+roadmap_anchor = "Future post-M5 themes"
+adr_links = ["docs/decisions/0003-domain-model-boundaries.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred until after M5."
+
+[[requirements]]
+id = "REQ-THEME-002"
+title = "Sector-specific supply, demand, and pricing indicators"
+description = "Add sector indicators only with attributable source and timing evidence."
+user_value = "Future theme analysis can explain its underlying drivers."
+status = "deferred"
+owner = "Future post-Milestone 5"
+dependencies = ["REQ-THEME-001"]
+acceptance_criteria = ["Future work tests source timing, uncertainty, and indicator provenance."]
+consequential_risks = ["Sparse sector data can lead to unsupported causal claims."]
+unresolved_decisions = []
+roadmap_anchor = "Future post-M5 themes"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred until after M5."
+
+[[requirements]]
+id = "REQ-THEME-003"
+title = "Relationship propagation across companies, suppliers, customers, and ETFs"
+description = "Model relationship propagation from attributable, effective-dated data."
+user_value = "Future research can explain cross-instrument relevance."
+status = "deferred"
+owner = "Future post-Milestone 5"
+dependencies = ["REQ-THEME-001", "REQ-THEME-002"]
+acceptance_criteria = ["Future work preserves relationship provenance and conflict handling."]
+consequential_risks = ["Inferred relationships can overstate contagion or relevance."]
+unresolved_decisions = []
+roadmap_anchor = "Future post-M5 themes"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred until after M5."
+
+[[requirements]]
+id = "REQ-EXEC-001"
+title = "Automatic exits and trading after risk, latency, slippage, false-positive, reconciliation, and authorization gates"
+description = "Consider restricted automation only after separate later evidence and authority."
+user_value = "Any future execution capability remains explicit and bounded."
+status = "deferred"
+owner = "Future after Milestone 14"
+dependencies = ["REQ-VALIDATION-003", "REQ-BROKER-001"]
+acceptance_criteria = ["Future work obtains separate authorization and proves every listed safety gate."]
+consequential_risks = ["Automation can create direct financial exposure."]
+unresolved_decisions = ["No execution authorization exists."]
+roadmap_anchor = "Future restricted automation"
+adr_links = ["docs/decisions/0001-modular-monolith.md", "docs/decisions/0003-domain-model-boundaries.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred until separate post-M14 authorization."
+
+[[requirements]]
+id = "REQ-LLM-001"
+title = "Untrusted structured LLM research-candidate boundary"
+description = "Define a generic typed router for untrusted extraction, classification, evidence mapping, and escalated reasoning candidates."
+user_value = "Future model assistance remains replaceable and cannot become financial authority."
+status = "implemented"
+owner = "Milestone 5"
+dependencies = ["REQ-EARN-003"]
+acceptance_criteria = ["M5 validates exact evidence references, rejects requests before raw source/local/recording availability, and deterministically rejects or abstains from invalid router candidates."]
+consequential_risks = ["Model output could fabricate facts or bypass deterministic scoring, recommendation, or risk controls."]
+unresolved_decisions = ["Provider activation, credentials, and routing policy enablement require a future explicit decision."]
+roadmap_anchor = "M5 earnings extraction and recommendations"
+adr_links = ["docs/decisions/0001-modular-monolith.md", "docs/decisions/0003-domain-model-boundaries.md"]
+test_links = ["tests/contracts/test_llm_router.py"]
+implementation_evidence = ["src/ai_trading_lab/application/ports/llm_router.py", "src/ai_trading_lab/application/earnings_analysis.py", "docs/TOOLS_AND_COSTS.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-TEMPORAL-001"
+title = "Recommendation timing and validity controls"
+description = "Require complete five-cutoff evidence context, compatible decision horizon, and explicit validity windows for research recommendations."
+user_value = "Research outputs fail closed when evidence is unavailable, temporally incompatible, or expired."
+status = "implemented"
+owner = "Milestone 5"
+dependencies = ["REQ-EARN-003", "REQ-EARN-005"]
+acceptance_criteria = ["M5 rejects naive or contradictory timestamps, evidence after cutoff, incompatible horizons, and expired candidates."]
+consequential_risks = ["Timestamp ambiguity or stale evidence can create look-ahead bias or misleading recommendations."]
+unresolved_decisions = []
+roadmap_anchor = "M5 earnings extraction and recommendations"
+adr_links = ["docs/decisions/0002-point-in-time-data.md"]
+test_links = ["tests/unit/domain/test_recommendations.py", "tests/unit/domain/test_earnings.py", "tests/unit/domain/test_ranking.py"]
+implementation_evidence = ["src/ai_trading_lab/domain/timing.py", "src/ai_trading_lab/domain/recommendations.py", "src/ai_trading_lab/application/earnings_analysis.py"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-RANK-001"
+title = "Versioned deterministic candidate ranking"
+description = "Rank eligible research candidates with explicit ordered dimensions, retained components, policy version, exclusion decisions, and stable identity tie-breaking."
+user_value = "Later research consumers receive explainable ranked inputs without an unsupported profitability claim."
+status = "implemented"
+owner = "Milestone 5"
+dependencies = ["REQ-ACTION-001", "REQ-TEMPORAL-001"]
+acceptance_criteria = ["M5 excludes abstaining, invalid, expired, and ineligible candidates while retaining every inclusion or exclusion explanation."]
+consequential_risks = ["Opaque composite ranking can imply unsupported certainty or hide unsafe candidate eligibility."]
+unresolved_decisions = []
+roadmap_anchor = "M5 earnings extraction and recommendations"
+adr_links = ["docs/decisions/0003-domain-model-boundaries.md"]
+test_links = ["tests/unit/domain/test_ranking.py"]
+implementation_evidence = ["src/ai_trading_lab/domain/ranking.py", "src/ai_trading_lab/application/candidate_ranking.py"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-PROVIDER-004"
+title = "Provider evaluation and replay contract foundation"
+description = "Define provider-neutral, deterministic local contracts for Alpaca Free, FMP Basic, SEC EDGAR, and issuer IR. Each candidate declares only applicable generic capabilities; a composite outcome covers required roles without asserting a provider fact. Structurally complete sourced-evidence metadata remains distinct from a provider test and cannot make any current outcome production-usable."
+user_value = "Provider candidates can be compared without activation, invented capability coverage, or treating local contract validity or structural sourced metadata as empirical production evidence."
+status = "implemented"
+owner = "Milestone 6"
+dependencies = ["REQ-PROVIDER-001", "REQ-SEC-001", "REQ-EARN-001", "REQ-EARN-002"]
+acceptance_criteria = ["M6 models the four named candidates with explicit applicable capabilities and provider-level contract and structural sourced-evidence outcomes.", "The composite outcome covers generic roles across applicable evidence while every current provider, replay, and composite production outcome fails closed pending REQ-PROVIDER-006 source-specific authorization.", "The local-only contract exposes no client, browser, credential, environment lookup, subscription, or provider-activation operation."]
+consequential_risks = ["An undocumented provider assertion could be mistaken for licensed, point-in-time research data.", "Local contract metadata or structurally complete sourced metadata could be misrepresented as empirical production evidence."]
+unresolved_decisions = ["No provider, plan, entitlement, source connection, data retention right, subscription, empirical provider result, or source-specific authorization is selected by this foundation."]
+roadmap_anchor = "M6 provider evaluation and replay contract foundation (local-only)"
+adr_links = ["docs/decisions/0001-modular-monolith.md", "docs/decisions/0002-point-in-time-data.md", "docs/decisions/0003-domain-model-boundaries.md"]
+test_links = ["tests/unit/domain/test_provider_bakeoff.py", "tests/unit/application/test_local_provider_bakeoff.py", "tests/contracts/test_provider_bakeoff_contracts.py"]
+implementation_evidence = ["src/ai_trading_lab/domain/provider_bakeoff.py", "src/ai_trading_lab/application/provider_bakeoff.py", "docs/evidence/milestone-6-provider-bakeoff.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-PROVIDER-005"
+title = "Fail-closed synthetic temporal-cutoff regression"
+description = "Replay local provider-evidence metadata at explicit five-cutoff timestamps and retain every excluded record and reason, including material synthetic metadata that arrives after the cutoff."
+user_value = "The provider evaluation and replay contract foundation cannot use later or unknown metadata when exercising its point-in-time safety gate."
+status = "implemented"
+owner = "Milestone 6"
+dependencies = ["REQ-PROVIDER-004", "REQ-TEMPORAL-001"]
+acceptance_criteria = ["The M6 synthetic temporal-cutoff regression excludes a material post-cutoff metadata record and retains the exclusion reason.", "The replay contract evaluates every knowledge cutoff and retains unknown provenance or entitlement as exclusions.", "Replay output is deterministic, contains no market-performance or profitability conclusion, and uses no provider payload or network path."]
+consequential_risks = ["Post-cutoff provider evidence could create look-ahead bias.", "A partial provenance or entitlement record could be misrepresented as usable evidence."]
+unresolved_decisions = ["The synthetic temporal-cutoff regression is a local metadata identifier only; it does not authorize acquisition or assert a fact about a real issuer or security."]
+roadmap_anchor = "M6 provider evaluation and replay contract foundation (local-only)"
+adr_links = ["docs/decisions/0002-point-in-time-data.md", "docs/decisions/0003-domain-model-boundaries.md"]
+test_links = ["tests/unit/domain/test_provider_bakeoff.py", "tests/unit/application/test_local_provider_bakeoff.py"]
+implementation_evidence = ["src/ai_trading_lab/domain/provider_bakeoff.py", "src/ai_trading_lab/application/provider_bakeoff.py", "docs/evidence/milestone-6-provider-bakeoff.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-PROVIDER-006"
+title = "Sourced empirical provider verification and production-eligibility gate"
+description = "Future approved provider evaluation must collect applicable sourced empirical records with explicit provenance reference, entitlement basis, observed timestamp, point-in-time metadata, and source-specific authorization before any provider, replay, or composite outcome can be production-usable."
+user_value = "Production research cannot mistake local documentation or synthetic contract metadata for verified provider evidence."
+status = "active"
+owner = "Milestone 7"
+dependencies = ["REQ-PROVIDER-004", "REQ-PROVIDER-005"]
+acceptance_criteria = ["A separately approved future evaluation records only authorized sourced evidence with explicit provenance, entitlement basis, and observed timestamp.", "Every applicable capability needed by a proposed provider or composite stack is empirically tested and verified under the five-cutoff policy.", "The evaluation documents project-use, redistribution, security, retention, and source-specific authorization before production use.", "The complete session-0 dated active XNYS type=CS membership is walked through at most five scope-bound pages and validated before ranking: every ticker is valid and unique, every supplied Composite FIGI is format/checksum-valid and unique, absent or null Composite FIGI is one deterministic identity-unavailable exclusion, and malformed, wrong-type non-null, duplicate, ambiguous, or scope-drift evidence fails closed; ticker text is never a stable-identity fallback and at least 50 eligible identities are required.", "The same-generation probe and empirical selection share the exact membership and dated-SPY request constructors and semantic validators; the probe exposes separate provider-neutral common-stock-membership and benchmark-identity categories, while empirical selection independently reacquires its own evidence in the fresh generation.", "One adapter-owned complete membership-and-benchmark projection maps private policy, missing-identity reason, provider identity representation, response kind, and semantic request/row/record evidence to exact provider-neutral policy/reason values, opaque stable IDs, security kind, and neutral semantic digests; only typed opaque source provenance and an adapter-private reverse map remain, and old or provider-representation-bearing domain schemas fail closed.", "One PID-bound reentrant exclusive OS lock at the external private root spans each fresh UUID generation, including horizon, monotonic deadline, transport, current-generation checkpoints, artifacts, progress, and final-summary publication; a forked child rejects inherited clients and must create a fresh client and generation.", "No process enumerates, parses, adopts, resumes, migrates, repairs, or deletes a prior generation; startup or control-write failure aborts the new generation, and interrupted, ambiguous, malformed, or failed generations remain inert forever.", "Typed targets validate exact generation, request ID, semantic label, sequence, canonical path, and content hash bindings; only a fully successful current-process probe atomically publishes one final summary, and legacy checkpoint/report/topology evidence cannot satisfy the repaired contract.", "Every new client owes a fresh 12.5-second monotonic startup cooldown and uses a non-resetting monotonic deadline; equal wall timestamps grant no request permission, and restart cannot reset prior elapsed time or deadline authority because no prior generation resumes.", "Every manifest publication and current-generation decode independently validates exact adapter-owned Massive provenance, source/reference, content identity/path/status/type, temporal equality, inferred availability, and the single exact uncertain/warning finding.", "Provider-checkpoint schema 12 uses one immutable prepared transition bound to exact generation/PID, semantic sequence, prior checkpoint bytes/state/fingerprint, expected receipt head/count, cached relevant raw/manifest receipt and file bindings, request/artifact/content identities, deadline lineage, and canonical candidate bytes/state; schema 11 and older generations remain inert with no migration, adoption, reconstruction, or resume.", "The final checkpoint CAS performs only bounded process/generation/lock/control and metadata comparisons, DIRTY intent, checkpoint replacement, one unchanged-format receipt append, clean-control publication, and new-object/descriptor verification; it never rereads prior provider content, enumerates or replays receipt history, or reruns the semantic graph.", "A failed pending transaction keeps its generic immutable reason digest and permanent DIRTY/tombstone invalidation, then may publish only one tombstone-digest-bound provider-neutral allowlisted failure class plus optional exact integer HTTP status 100..599 and optional closed checkpoint phase; missing legacy or failed diagnostic publication reports UNKNOWN, exposes no unsafe provider/exception/request detail, and grants no retry, resume, adoption, final-summary, acquisition-scope, downstream, recommendation, or trading authority.", "For post-probe failure closure, one application _EmpiricalFailureClosureCoordinator owns the raw exception and opaque operation identity, application reservation failure, durable tombstone command, generation-abort command, OPEN/CLOSING/CLOSED state, post-CLOSED classifier decision, and raw traceback/cause/context destruction. Its exact order is raw capture, application failure, durable scope failure, generic tombstone creation, exact scope and tombstone revalidation, generation abort, CLOSED assignment, then optional stateless Massive classification. Durable failure commands return no closure evidence and accept no receipt, token, vault, diagnostic, or caller-supplied closure handle. Any pre-CLOSED failure destroys pending raw state, never calls the classifier, and reports all-UNKNOWN; any classifier/output anomaly after CLOSED preserves closure and reports all-UNKNOWN without retry. The generic tombstone is the only durable failure authority; diagnostics remain four primitive, current-run, non-durable, non-authoritative fields and grant no retry, adoption, holdout, scientific, provider, recommendation, or trading authority."]
+consequential_risks = ["Unsourced or incomplete evidence could create unauthorized or hindsight-tainted research input.", "A local contract record could otherwise be promoted to production use without empirical verification."]
+unresolved_decisions = ["The authorized evaluation is limited to private local Massive Stocks Basic $0 research data and read-only api.massive.com REST GETs; it grants no production, redistribution, purchase, account-change, broker, or execution authority."]
+roadmap_anchor = "M7 Slice 2 sourced empirical Massive provider evaluation"
+adr_links = ["docs/decisions/0001-modular-monolith.md", "docs/decisions/0002-point-in-time-data.md", "docs/decisions/0003-domain-model-boundaries.md"]
+test_links = ["tests/unit/adapters/test_massive.py", "tests/unit/adapters/test_massive_membership.py", "tests/unit/adapters/test_massive_empirical.py", "tests/unit/application/test_empirical_diagnostics.py", "tests/unit/application/test_real_data_validation.py", "tests/contracts/test_massive_acquisition_contracts.py", "tests/contracts/test_real_data_validation_contracts.py", "tests/contracts/test_requirements_registry.py"]
+implementation_evidence = ["src/ai_trading_lab/application/ports/market_data_acquisition.py", "src/ai_trading_lab/application/ports/empirical_diagnostics.py", "src/ai_trading_lab/application/empirical_failure_closure.py", "src/ai_trading_lab/adapters/massive.py", "src/ai_trading_lab/adapters/massive_membership.py", "src/ai_trading_lab/adapters/massive_empirical.py", "src/ai_trading_lab/adapters/massive_empirical_failure_classifier.py", "src/ai_trading_lab/application/real_data_validation.py", "src/ai_trading_lab/interfaces/massive_validation.py", "docs/requirements/provider-matrix.toml", "docs/evidence/milestone-7-real-data-probe.md", "docs/evidence/milestone-7-real-data-validation-code.md"]
+supersession_target = ""
+disposition_reason = "Active only for the separately approved private/local Milestone 7 Slice 2 Massive Stocks Basic $0 evaluation."
+
+[[requirements]]
+id = "REQ-RESEARCH-003"
+title = "Optional vectorbt hypothesis-screening adapter"
+description = "Evaluate a replaceable vectorbt adapter only as a fast hypothesis-screening consumer of the framework-independent research-validation core."
+user_value = "Parameter screening can be accelerated without making one engine canonical or promoting a strategy from screening alone."
+status = "implemented"
+owner = "Milestone 6"
+dependencies = ["REQ-RESEARCH-001"]
+acceptance_criteria = ["A separately approved bounded slice keeps vectorbt behind an outward adapter, consumes sealed pre-holdout partitions, preserves canonical strategy/configuration/cost identities, and cannot release a holdout or promote a strategy.", "The optional PyPI-only vectorbt 1.1.0 extra remains confined to outward research-engine adapter code whose builder consumes only an exact sealed PreHoldoutResearchValidation and exports sessions 0-44, never sessions 45-64 or holdout release/seal/ledger/authority operations.", "The application-owned port is transport-only execute(case_bytes: bytes) -> bytes; strict symmetric canonical ASCII-JSON codecs apply a 128 KiB case cap and 64 KiB evidence cap, exact recursive schema/types/bounds, and lossless re-encoding.", "The framework-independent core binds experiment, strategy, source configuration, unapplied cost policy, split policy/plan, pre-holdout identities, and all five cutoffs; it independently reproduces the exact six 20-session momentum/RVOL cases for folds 30-34 and 40-44 using Decimal-only evidence.", "Output contains only configuration/fold/session selected InstrumentId values, integer counts, canonical digests, and integer intersection/union sensitivity counts; complete cells, immediate identity-distinct result capture, two-run equality, core mismatch, tampering, malformed/noncanonical bytes, wrong digest, and adapter errors fail closed.", "The optional dependency records tag v1.1.0, commit 259d2d89fe2e7638baf3ca76c394937cd32b656d, wheel SHA-256 7fa055ccdb16a266b349e7b322410525c2923b119e13ac292b99bc4a9a5b2885, private local noncommercial scope, and fresh commercialization review. Application-owned screening code neither invokes nor exposes external provider acquisition, network/browser access, credential reads, messaging, scheduling, external account or portfolio access, brokers/execution, holdout release, or recommendation/promotion. Vectorbt and its transitive imports are trusted optional in-process dependency code: eager loading or mere interface availability is not an application capability, and deterministic local vectorbt research simulation over supplied sealed pre-holdout bytes is permitted."]
+consequential_risks = ["Framework-specific behavior can leak into the core or encourage promotion from one engine, metric, model, or dataset.", "Vectorbt and its transitive imports execute as trusted in-process dependency code; this slice provides no OS-level containment and does not mitigate malicious or compromised dependency behavior."]
+unresolved_decisions = []
+roadmap_anchor = "M6 vectorbt hypothesis screening after research-validation core"
+adr_links = ["docs/decisions/0001-modular-monolith.md", "docs/decisions/0003-domain-model-boundaries.md"]
+test_links = ["tests/unit/application/test_parameter_screening.py", "tests/unit/application/test_research_validation_application.py", "tests/unit/adapters/test_vectorbt_parameter_screening.py", "tests/contracts/test_parameter_screening_contracts.py", "tests/architecture/test_dependency_boundaries.py"]
+implementation_evidence = ["src/ai_trading_lab/domain/parameter_screening.py", "src/ai_trading_lab/application/research_validation.py", "src/ai_trading_lab/application/parameter_screening.py", "src/ai_trading_lab/application/ports/parameter_screening.py", "src/ai_trading_lab/adapters/research_engines/vectorbt.py", "docs/evidence/milestone-6-vectorbt-screening.md"]
+supersession_target = ""
+disposition_reason = ""
+
+[[requirements]]
+id = "REQ-SCOUT-001"
+title = "Research-only TEST/WATCH/REJECT discovery pipeline"
+description = "Define a provenance-bearing Scout pipeline that records bounded evaluations of repositories, models, datasets, papers, MCP servers, frameworks, and APIs as TEST, WATCH, or REJECT without automatic adoption."
+user_value = "Potential research tools can be compared without allowing untrusted discovery to install code, change strategy authority, or imply production readiness."
+status = "deferred"
+owner = "Milestone 6"
+dependencies = ["REQ-RESEARCH-001", "REQ-SEC-001"]
+acceptance_criteria = ["A separately approved slice records source, observed time, version, license/security evidence, evaluation criteria, uncertainties, and a TEST, WATCH, or REJECT disposition.", "Discovery remains research-only and cannot automatically install, execute, merge, deploy, acquire credentials, connect a provider, release a holdout, or promote a strategy.", "Every evaluated dependency or external capability remains behind a replaceable boundary and requires separate adoption authority."]
+consequential_risks = ["Untrusted repositories, models, datasets, or tool descriptions can contain malicious instructions or code.", "A discovery label could be misrepresented as security, licensing, empirical, or production approval."]
+unresolved_decisions = ["No discovery sources, sandbox, execution policy, evaluation rubric, dependency, or adoption path are approved by this requirement record."]
+roadmap_anchor = "M6 research-only Scout evaluation"
+adr_links = ["docs/decisions/0001-modular-monolith.md", "docs/decisions/0003-domain-model-boundaries.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred to a separately approved Milestone 6 Scout slice."
+
+[[requirements]]
+id = "REQ-EARN-006"
+title = "Point-in-time pre-close earnings-edge evaluation"
+description = "Evaluate the full scheduled BMO/AMC reporter cohort from a frozen exchange-calendar-aware 3:45 p.m. ET cutoff using attributable point-in-time features and separate direction, magnitude-versus-implied-move, and post-cost tradeability outputs."
+user_value = "Future earnings research can test whether a pre-release edge exists without hindsight selection, leakage, hidden option pricing assumptions, or conflating direction with tradeability."
+status = "deferred"
+owner = "Future earnings research"
+dependencies = ["REQ-EARN-005", "REQ-RESEARCH-001", "REQ-TEMPORAL-001", "REQ-OPTIONS-001"]
+acceptance_criteria = ["The complete point-in-time scheduled BMO/AMC cohort is frozen at an exchange-calendar-derived cutoff with UTC conversion; every candidate is bound to an application-issued canonical earnings_event_family_id for stable issuer identity, fiscal period, and earnings-event kind, distinct from exact-content ReleaseFamilyId/ReleaseFamily syndication identity, and later revision-aware actual publication/availability, ambiguity, conflict, cancellation, postponement, or checkpoint evidence gates abstention and labels without rewriting membership.", "Every feature and implied-move estimate retains source, availability, revision, calculation, expiration, bid/ask, spread, quality, and conflict evidence under all five knowledge cutoffs; current-event release and outcome artifacts are quarantined from features.", "Direction probability, magnitude relative to implied move, and post-cost tradeability remain separate calibrated outputs evaluated at close-to-after-hours, next-open, next-close, five-session, relative-return, maximum-adverse-excursion, and net-cost checkpoints, and each label is eligible only when its attributable release has known publication and availability after cutoff and before its post-release anchor/checkpoint.", "Every raw close-to-after-hours (close-to-AH), next-open, next-close, and five-session return/path checkpoint and every benchmark mark binds one preregistered versioned corporate-action/adjustment and price-basis policy, retains compatible declared bases and complete five-cutoff-visible action histories/evidence no later than its checkpoint, and covers splits, dividends, spin-offs, mergers, symbol changes, and delistings. Missing, conflicting, late, or unverified evidence, mixed bases, or unsupported deterministic treatment makes the raw label missing; relative return, maximum adverse excursion, and net-cost derivatives inherit missingness and cannot revive it.", "Walk-forward purge, embargo, calibration, abstention, and immutable fingerprinting fail closed. One application-owned canonical assignment/alias registry atomically issues and binds earnings_event_family_id across every provider calendar ID, calendar lineage, document/exact-content release-family ID, correction, postponement, ticker/security alias, and revision; callers/providers cannot supply or re-key it, ambiguous/conflicting/re-keyed identity cannot commit, and corrections, postponements, cutoff drift, or successors cannot mint a new identity. The application issues durable holdout-family lineage metadata and a canonical cohort identity independent of experiment, configuration, model, features, calibrator, cost, split, and semantically irrelevant cutoff drift. Canonical cohorts and one application-owned atomic GLOBAL canonical economic-event overlap registry use only earnings_event_family_id values, compare a candidate event set with every previously committed or released earnings holdout regardless of holdout-family ID, reject exact or any non-empty intersection across same or different family IDs, and atomically persist the family association and event-set claim; holdout-family ID cannot scope, weaken, or bypass global event uniqueness. The current M6 cutoff-bearing raw identity is insufficient for this guarantee.", "Design-only regressions reject cross-family exact substitution F1 -> {A, B} then F2 -> {A, B}, cross-family partial substitution F1 -> {A, B} then F2 -> {A, C}, and a provider/content alias A2 for already-claimed economic event E1/alias A; A2 canonicalizes to E1 and is rejected as overlap, while unresolved alias identity cannot commit. The 100-to-50 split between pre-close and next-open never produces a -50% label, and failure coverage spans every raw, benchmark, path, and derived checkpoint.", "The implementation makes no profitability claim and introduces no provider activation, recommendation, broker, order, or execution surface."]
+consequential_risks = ["Calendar, estimate, feature, or label revisions can create hindsight and survivorship leakage.", "Directionally correct forecasts can still lose after implied volatility, spread, slippage, borrow, fees, and volatility crush.", "Sparse cohort slices or repeated hypothesis testing can create a false edge."]
+unresolved_decisions = ["No provider, entitlement, dataset, retention right, feature transform, model, calibrator, cost policy, option contract-selection rule, training run, evaluation window, canonical economic-event assignment/alias registry, stable holdout-family/cohort identity implementation, global atomic canonical economic-event overlap registry, or corporate-action/adjustment and price-basis label policy is approved by this design."]
+roadmap_anchor = "Future point-in-time earnings research after M6 validation foundations"
+adr_links = ["docs/decisions/0001-modular-monolith.md", "docs/decisions/0002-point-in-time-data.md", "docs/decisions/0003-domain-model-boundaries.md"]
+test_links = []
+implementation_evidence = []
+supersession_target = ""
+disposition_reason = "Deferred pending a separately approved implementation slice with authorized point-in-time data and options evidence."
+
+[[requirements]]
+id = "REQ-RESEARCH-004"
+title = "Private real-data walk-forward and independent-engine validation"
+description = "Evaluate one private point-in-time real-data cohort through the mandatory provider probe, deterministic two-phase bulk topology, primitive-event walk-forward accounting, application-owned one-time holdout issuance, and independent primitive LEAN reconciliation under explicit local precision 28 ROUND_HALF_EVEN Decimal semantics without granting trading authority."
+user_value = "The project can test whether synthetic research behavior survives authorized real-data and independent-engine validation without leaking private data or promoting a strategy prematurely."
+status = "active"
+owner = "Milestone 7"
+dependencies = ["REQ-PROVIDER-006", "REQ-RESEARCH-001", "REQ-RESEARCH-003", "REQ-VALIDATION-002"]
+acceptance_criteria = ["A fail-closed probe proves exactly 500 completed XNYS sessions, complete date-scoped common-stock membership with the repaired identity-eligibility/accounting contract, separately dated benchmark identity, stable identity including inactive or delisted access, unadjusted minute bars, splits, dividends, ticker events, pagination, and calendar compatibility before bulk acquisition; bulk acquisition requires the persisted PASS from the same fresh private generation, and an earlier generation's PASS is feasibility evidence only.", "A bounded private immutable bundle outside Git contains authorized raw provider responses, hashes, lengths, manifests, contiguous current-generation checkpoints, session-0 identity-eligible common-stock membership and complete exclusion accounting, a separate exact dated SPY benchmark selection, sessions 0-19 grouped summaries, selected top-50 minute bars plus benchmark-only SPY, actions, ticker events, and exchange-calendar evidence; Git contains no provider payload or secret.", "Every process starts one new locked generation and never adopts, resumes, migrates, repairs, or deletes prior checkpoint, artifact, partial, summary, or legacy-schema state; only a fully successful current-process probe atomically publishes its typed final summary.", "The application-owned private-root source-contract identity is exactly m7-private-root-source-contract-v5. Versions v1 through v4 remain permanently inert with no migration or diagnostic backfill, and equal-horizon reuse under v5 remains permanently non-retryable.", "A failed post-probe acquisition is closed by one application _EmpiricalFailureClosureCoordinator, which alone owns the raw exception and opaque operation identity, application reservation failure, durable tombstone invocation, generation-abort invocation, OPEN/CLOSING/CLOSED state, post-CLOSED classifier decision, and traceback/cause/context destruction. The exact order is raw capture, application reservation failure, durable scope failure, generic tombstone creation, exact scope revalidation, exact tombstone revalidation, generation abort, CLOSED assignment, and only then optional stateless Massive classification. Durable failure commands are tombstone_acquisition(...) -> None and abort_failed_generation() -> None; no closure evidence, receipt, token, vault, owner slot, closure handle, or reconstructed capability crosses a port. Any mandatory pre-CLOSED failure destroys pending raw state, invokes the classifier zero times, and reports all-UNKNOWN. A classifier or output anomaly after CLOSED preserves closure, repeats no closure step, and reports all-UNKNOWN. The generic tombstone is the only durable failure authority and contains only its generic record; no post-probe diagnostic sidecar, serialization/readback, claim/lease, migration, recovery, repair, replacement, or backfill exists. The four primitive current-run diagnostic fields cannot create acquisition, holdout, scientific, provider, recommendation, or trading authority. Trusted in-process coordinator private state is inside the threat boundary; arbitrary debugger writes, monkey-patching, hostile object.__setattr__, native-memory corruption, and already-compromised in-process code are outside this M7 slice.", "The top 50 are frozen at session 19 only from at least 50 identity-eligible active XNYS common stocks with complete sessions 0-19 median close-times-volume evidence and stable-identity tie-breaking; missing-identity exclusions cannot be revived by price, liquidity, strategy, or performance data, and later delistings and symbol changes remain attached to stable identity.", "SPY is acquired separately through one exact session-0 dated ticker-detail request, must be exactly one active ARCX provider-type ETF evaluated on the unchanged XNYS calendar with a valid unique Composite FIGI distinct from every eligible common-stock identity, is persisted as a separate canonical benchmark selection artifact, and can never enter the selected 50.", "Selected ticker-event acquisition first uses the authoritative Composite FIGI; only an exact initial HTTP 404 whose transport-observed final response destination exactly matches the canonical original Composite-FIGI request, and which occurs before any accepted FIGI page, permits the authoritative session-0 ticker as locator, and every accepted HTTP-200 page must independently return the exact expected Composite FIGI before raw/manifest admission. Missing, mismatched, conflicting, or ambiguous identity, later-page failure, fallback failure, non-404 rejection, transport failure, and undocumented HTTP-200 status fail closed; matching events=[] is valid no-change evidence and HTTP 404 is never empty-history evidence.", "Admission accounts for dynamic bounded membership pagination and the separate SPY request, projects exactly 393 empirical bulk requests including conservative fallback reservation for all 51 selected/benchmark ticker-event requests, preserves the 500-request/5-GiB/3-hour caps, and derives duration only from current probe metrics plus supported conservative local bounds rather than reusing the former 9,911-second total or inventing response sizes or provider runtime.", "Duration admission uses exact integer growth-aware metadata arithmetic over each request's post-addition target population, retains the named local benchmark constants and two verification passes, and proves the V5 6,168,528-check/3,734-second metadata allowance with offline guarded-write evidence that preserves hot-cache and cache-loss integrity.", "Vectorbt screens only the canonical six pre-holdout configurations over folds 0-239/240-244/245-319 and 0-319/320-324/325-399; authoritative Decimal evidence selects maximum worst-fold post-cost SPY-relative return, then lower aggregate fold turnover, then stable configuration identity.", "The portfolio begins with USD 100,000, is long-only and whole-share, allocates 0.19 per selected instrument with at most five positions and 0.95 gross exposure, and preserves a 0.05 cash/fee/slippage reserve; the core charges 0.0015 of executed notional per filled side, computes net return as ending_equity / starting_equity - 1, SPY-relative return as (1 + strategy_net_return) / (1 + spy_net_return) - 1, and turnover as total absolute entry-and-exit executed notional / starting equity.", "A completed round trip is one stable position moving zero-to-positive-to-zero at its scheduled exit; every order's one or more reported fills must sum exactly to requested whole-share quantity inside its authorized event, while residual, unmatched, incomplete, or unclosed positions fail closed.", "Performance samples starting equity plus every completed XNYS session close after same-session fills and corporate actions; maximum drawdown is max(1 - equity_t / running_peak_t), and missing or ambiguous held-position valuation invalidates evaluation.", "Raw-price corporate actions preserve stable identity: splits precede same-session dividends, dividends credit cash, ticker changes create no economic return, and a delisting, ambiguous action, or cash-in-lieu requirement fails closed unless its economics are sourced and exactly reconciled.", "Pre-holdout release is rejected unless both fixed folds are positive absolute and SPY-relative, aggregate completed round trips are at least 30, and maximum drawdown is at most 12 percent; one immutable commitment then binds exact private bundle/dataset identity, frozen top-50, selected configuration, code/cost/split versions, and complete fold evidence.", "The configuration-independent raw holdout for sessions 405-499 is claimed exactly once after purge 400-404; release permits no retuning, refetch, configuration replacement, or second release.", "Two byte-identical real-data LEAN runs must MATCH strategy decisions, stable identities, order quantities/times, corporate-action semantics, and complete order/fill/fee/slippage/cash/holding/portfolio/round-trip accounting; core and LEAN P/L may differ only because each exactly reconciles its own specified cost model, otherwise the result is MISMATCH and REJECT.", "WATCH requires MATCH, at least 20 holdout round trips, positive absolute and SPY-relative holdout returns under both the core 15-bps model and LEAN InteractiveBrokersFeeModel plus VolumeShareSlippageModel(0.025, 0.1), and maximum drawdown no greater than 12 percent; every other terminal result is REJECT, and neither label grants recommendation or trading authority."]
+consequential_risks = ["Provider entitlement, historical coverage, adjustment semantics, reference-data history, or rate limits may be insufficient for point-in-time research.", "Survivorship, corporate-action, symbol-history, calendar, holdout, cost, or engine drift could create false evidence.", "Private provider data or credentials could leak into Git, logs, manifests, errors, or another service."]
+unresolved_decisions = ["The availability probe and empirical run may terminate REJECT or identify a substantive Basic-tier data blocker; no upgrade is authorized."]
+roadmap_anchor = "M7 Slice 2 private real-data validation"
+adr_links = ["docs/decisions/0001-modular-monolith.md", "docs/decisions/0002-point-in-time-data.md", "docs/decisions/0003-domain-model-boundaries.md"]
+test_links = ["tests/unit/adapters/test_massive.py", "tests/unit/adapters/test_massive_empirical.py", "tests/unit/domain/test_real_data_validation_models.py", "tests/unit/domain/test_real_data_validation_adversarial.py", "tests/unit/application/test_empirical_diagnostics.py", "tests/unit/application/test_empirical_run_wiring.py", "tests/unit/application/test_real_data_validation.py", "tests/unit/application/test_deferred_real_data_validation.py", "tests/contracts/test_massive_acquisition_contracts.py", "tests/contracts/test_real_data_validation_contracts.py", "tests/contracts/test_requirements_registry.py", "tests/architecture/test_dependency_boundaries.py", "tests/e2e/test_massive_validation_cli.py", "tests/e2e/test_massive_empirical_concrete.py"]
+implementation_evidence = ["src/ai_trading_lab/domain/real_data_validation.py", "src/ai_trading_lab/domain/real_data_validation_evidence.py", "src/ai_trading_lab/application/ports/market_data_acquisition.py", "src/ai_trading_lab/application/ports/empirical_diagnostics.py", "src/ai_trading_lab/application/ports/real_data_validation.py", "src/ai_trading_lab/adapters/massive.py", "src/ai_trading_lab/adapters/massive_empirical.py", "src/ai_trading_lab/adapters/massive_empirical_failure_classifier.py", "src/ai_trading_lab/application/empirical_failure_closure.py", "src/ai_trading_lab/application/real_data_validation.py", "src/ai_trading_lab/application/deferred_real_data_validation.py", "src/ai_trading_lab/application/empirical_run_wiring.py", "src/ai_trading_lab/interfaces/massive_validation.py", "docs/architecture/m7_real_data_validation.md", "docs/evidence/milestone-7-real-data-probe.md", "docs/evidence/milestone-7-real-data-validation-code.md"]
+supersession_target = ""
+disposition_reason = "Active: V5 corrects only selected ticker-event acquisition after exact initial Composite-FIGI HTTP 404 whose transport-observed final response destination exactly matches the canonical original request, while retaining Composite FIGI as authoritative identity and the session-0 ticker as locator only. The private-root source contract is v5; v1-v4 remain inert and same-v5/equal-horizon retry is prohibited. The 393-request conservative projection remains below the unchanged 500-request cap. No provider or holdout access, empirical or LEAN real-data execution, scientific outcome, selection change, paid tier, or trading authority is included."
+
+[[requirements]]
+id = "REQ-SHADOW-001"
+title = "Local controlled-data shadow recommendation CLI"
+description = "Compose existing recommendation, ranking, and journal modules into a trading-disabled local CLI that replays only Milestone 5 synthetic earnings fixtures and persists explainable recommendations and journal events to on-disk JSONL."
+user_value = "Researchers can inspect ranked WAIT/NO_TRADE/LONG shadow recommendations from controlled synthetic earnings without live equities, alerts, providers, or execution."
+status = "implemented"
+owner = "Milestone 8"
+dependencies = ["REQ-EARN-004", "REQ-ACTION-001", "REQ-TEMPORAL-001", "REQ-RANK-001"]
+acceptance_criteria = [
+    "The local CLI lives under src/ai_trading_lab/interfaces/, remains research/shadow-only, and records trading_enabled=False with no flag or path that can enable trading.",
+    "The surface consumes only the Milestone 5 synthetic earnings fixtures under tests/fixtures/milestone5/ and fails closed on extra or missing XML files.",
+    "Existing EarningsRecommendationService, RankResearchCandidates, Recommendation, and JournalEntry contracts are composed without rewriting scoring or actionability policy.",
+    "Recommendations and journals persist as append-only on-disk JSONL matching existing canonical newline-terminated schema_version/kind/id/data conventions.",
+    "The CLI, application service, and JSONL adapters import no network, Massive, Databento, or broker clients.",
+    "Unit and end-to-end CLI tests cover ranking, abstention journaling, JSONL durability, and the trading-disabled report.",
+]
+consequential_risks = [
+    "A local shadow CLI could be mistaken for live equities shadow, alerts, or execution authority.",
+    "Invented scores or market quotes could be presented as empirical evidence.",
+]
+unresolved_decisions = [
+    "Live equities, alerts, latency windows, tickets, and remaining Milestone 8 shadow V1 work stay deferred.",
+]
+roadmap_anchor = "M8 precursor: local controlled-data shadow CLI (not live equities, not alerts)"
+adr_links = ["docs/decisions/0001-modular-monolith.md", "docs/decisions/0003-domain-model-boundaries.md"]
+test_links = [
+    "tests/unit/adapters/test_jsonl_research_stores.py",
+    "tests/unit/application/test_local_shadow.py",
+    "tests/e2e/test_local_shadow_cli.py",
+    "tests/architecture/test_dependency_boundaries.py",
+    "tests/contracts/test_requirements_registry.py",
+]
+implementation_evidence = [
+    "src/ai_trading_lab/application/local_shadow.py",
+    "src/ai_trading_lab/adapters/storage/jsonl_research.py",
+    "src/ai_trading_lab/interfaces/local_shadow.py",
+    "tests/fixtures/milestone5/positive-earnings.xml",
+    "tests/fixtures/milestone5/mixed-earnings.xml",
+    "tests/fixtures/milestone5/negative-earnings.xml",
+]
+supersession_target = ""
+disposition_reason = ""

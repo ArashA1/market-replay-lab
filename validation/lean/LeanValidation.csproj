@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="'$(RestoreLockedMode)' == ''">false</RestoreLockedMode>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="QuantConnect.Lean" Version="[2.5.17924]" />
+    <!-- Direct minimum-safe overrides for legacy transitive versions selected by LEAN. -->
+    <PackageReference Include="System.Drawing.Common" Version="[4.7.2]" />
+    <PackageReference Include="System.Net.Http.WinHttpHandler" Version="[4.5.4]" />
+    <PackageReference Include="System.ServiceModel.Primitives" Version="[4.10.3]" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="[10.0.13]" />
+    <!--
+      QuantConnect.Common exposes Python overload metadata, so compilation requires Python.NET's
+      reference assembly. Keep it compile-only/private and reject its runtime assembly below.
+    -->
+    <PackageReference Include="QuantConnect.pythonnet" Version="[2.0.64]" IncludeAssets="compile" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      DotNetZip has no patched release. It is pulled by QuantConnect.Compression but is unreachable
+      here: this executable accepts one bounded JSON file and has no archive read/extract path.
+      NuGet audit remains enabled for every other advisory.
+    -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-xhg6-9j5j-w4vf" />
+  </ItemGroup>
+
+  <Target Name="RejectPythonRuntime" BeforeTargets="Run" AfterTargets="Build">
+    <ItemGroup>
+      <PythonRuntimeArtifact Include="$(TargetDir)**/Python.Runtime.dll" />
+    </ItemGroup>
+    <Error Condition="'@(PythonRuntimeArtifact)' != ''" Text="The C#-only validator must not ship or run with a Python runtime assembly: @(PythonRuntimeArtifact)" />
+  </Target>
+</Project>

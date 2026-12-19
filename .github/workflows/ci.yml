@@ -1,0 +1,123 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Quality checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        with:
+          version: "0.12.1"
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Sync locked environment
+        run: uv sync --locked
+
+      - name: Check formatting
+        run: uv run --locked ruff format --check .
+
+      - name: Lint
+        run: uv run --locked ruff check .
+
+      - name: Type check
+        run: uv run --locked mypy --strict src tests
+
+      - name: Test
+        run: uv run --locked pytest
+
+      - name: Build package
+        run: uv build
+
+  lean-validation:
+    name: Independent LEAN validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        with:
+          version: "0.12.1"
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install pinned .NET SDK
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: "10.0.302"
+          cache: true
+          cache-dependency-path: validation/lean/packages.lock.json
+
+      - name: Sync locked Python environment
+        run: uv sync --locked
+
+      - name: Verify repository-pinned .NET SDK
+        run: test "$(dotnet --version)" = "10.0.302"
+
+      - name: Restore locked LEAN dependencies
+        run: dotnet restore validation/lean/LeanValidation.csproj --locked-mode
+
+      - name: Build independent validator
+        run: >-
+          dotnet build validation/lean/LeanValidation.csproj
+          --configuration Release --no-restore --warnaserror
+
+      - name: Require deterministic canonical match
+        run: >-
+          uv run --locked python -m ai_trading_lab.interfaces.lean_validation
+          --case tests/fixtures/milestone7/independent-validation-case.json
+          --evidence-out "$RUNNER_TEMP/independent-engine-evidence.json"
+          --comparison-out "$RUNNER_TEMP/independent-validation-comparison.json"
+          --require-match
+
+  vectorbt-screening:
+    name: Optional vectorbt screening
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        with:
+          version: "0.12.1"
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Sync locked optional research environment
+        run: uv sync --locked --extra research-vectorbt
+
+      - name: Run bounded screening regressions
+        run: >-
+          uv run --locked --extra research-vectorbt pytest
+          tests/unit/application/test_parameter_screening.py
+          tests/unit/adapters/test_vectorbt_parameter_screening.py
+          tests/contracts/test_parameter_screening_contracts.py
+          tests/architecture/test_dependency_boundaries.py

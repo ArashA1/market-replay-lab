@@ -1,0 +1,19 @@
+{
+  "fixture_kind": "fictitious_saved_event_delay_replay",
+  "event_id": "fictional-event-orion-2026-08-01",
+  "experiment_id": "fictional-delay-replay-experiment",
+  "event_as_of": "2026-08-01T14:00:00Z",
+  "replay_as_of": "2026-08-01T14:02:00Z",
+  "delays_seconds": [1, 5, 15, 30, 60],
+  "reference_values": ["100.01", "100.05", "100.15", "100.30", "100.60"],
+  "configuration_version": "delay-config-v1",
+  "code_version": "delay-code-v1",
+  "data_version": "fictional-data-v1",
+  "snapshot_id": "fictional-delay-snapshot",
+  "cost_assumption_version": "one-side-cost-v1",
+  "proportional_bps": "7.5",
+  "fixed_cost": "0.01",
+  "expected_manifest_digest": "f8ab96c0e11ab370c7f5bd9121b0f589459f85b9588a52bbf621a0de1073c5b7",
+  "expected_result_digest": "10979d6fcb3c194570568ec967a38b81e6e0c5d24ba7e438872ddcf8c9bae28d",
+  "synthetic_notice": "Fictitious values test replay invariants only; they are not market data or performance evidence."
+}
